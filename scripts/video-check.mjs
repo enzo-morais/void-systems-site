@@ -142,6 +142,46 @@ try {
   check("vídeo que falha: o quadro mantém o mesmo tamanho (layout não quebra)", Math.abs(f.w - before.w) < 2 && Math.abs(f.h - before.h) < 2, `antes ${Math.round(before.w)}x${Math.round(before.h)} depois ${Math.round(f.w)}x${Math.round(f.h)}`);
   const hs = await ev(`document.documentElement.scrollWidth > innerWidth`);
   check("vídeo que falha: sem rolagem horizontal", hs === false);
+
+  // 9) "Tentar de novo": tira o bloqueio, clica no botão do quadro com falha e o vídeo passa a tocar
+  await c.send("Fetch.disable");
+  const hasRetry = await ev(`!!document.querySelector('#previa-server-games .cv-fail button')`);
+  const hasLink = await ev(`(document.querySelector('#previa-server-games .cv-fail a')||{}).getAttribute?.('href')`);
+  check("vídeo que falha: mostra 'Tentar de novo' e um link direto para o arquivo", hasRetry === true && hasLink === "/videos/combo-server-games.mp4", `link ${hasLink}`);
+  await ev(`document.querySelector('#previa-server-games .cv-fail button').click()`, true);
+  await sleep(1500);
+  await ev(`document.querySelector('#previa-server-games .cv-play').click()`, true);
+  await sleep(3500);
+  const rt = await state("server-games");
+  check("depois do 'Tentar de novo' o vídeo toca (tempo avança)", rt && rt.paused === false && rt.t > 0.5, `t=${rt?.t?.toFixed(1)}s`);
+  await ev(`document.querySelectorAll('video').forEach(v=>v.pause())`);
+
+  // 10) o botão de play volta quando o vídeo é pausado por fora (outro vídeo começou)
+  await scrollTo("simples");
+  await sleep(2500);
+  await ev(`document.querySelector('#previa-simples .cv-play').click()`, true);
+  await sleep(2500);
+  await ev(`document.querySelector('#previa-community video').play().catch(()=>{})`, true);
+  await sleep(1500);
+  const back = await ev(`(()=>({paused:document.querySelector('#previa-simples video').paused,play:!!document.querySelector('#previa-simples .cv-play')}))()`);
+  check("pausado por outro vídeo: o botão de play volta no primeiro", back.paused === true && back.play === true, JSON.stringify(back));
+  await ev(`document.querySelectorAll('video').forEach(v=>v.pause())`);
+
+  // 11) rede lenta: depois do clique aparece o indicador de carregamento (nunca fica só a capa parada) e então toca
+  await c.send("Network.setCacheDisabled", { cacheDisabled: true }); // sem cache: o vídeo precisa baixar de verdade
+  await c.send("Page.navigate", { url: BASE + "/" });
+  await sleep(4000);
+  await c.send("Network.emulateNetworkConditions", { offline: false, latency: 2500, downloadThroughput: 200 * 1024, uploadThroughput: 200 * 1024 });
+  await scrollTo("dayz");
+  await sleep(1500);
+  await ev(`document.querySelector('#previa-dayz .cv-play').click()`, true);
+  await sleep(700);
+  const slow = await ev(`(()=>({spinner:!!document.querySelector('#previa-dayz .cv-loading'),play:!!document.querySelector('#previa-dayz .cv-play'),paused:document.querySelector('#previa-dayz video').paused}))()`);
+  check("rede lenta: logo após o clique aparece o indicador de carregamento e some o botão", slow.spinner === true && slow.play === false, JSON.stringify(slow));
+  await c.send("Network.emulateNetworkConditions", { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+  await sleep(9000);
+  const slowEnd = await state("dayz");
+  check("rede lenta: quando os dados chegam, o vídeo toca", slowEnd && slowEnd.paused === false && slowEnd.t > 0.3 && (await ev(`!document.querySelector('#previa-dayz .cv-loading')`)), `t=${slowEnd?.t?.toFixed(1)}s`);
   c.close();
 } finally {
   chrome.kill();
