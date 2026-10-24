@@ -9,6 +9,7 @@
 //  - Tabela de comparação: `features` lista os ids (de `featureRows`) que o combo inclui; quem não está na lista aparece com "—".
 //  - Novo recurso na tabela: adicione uma linha em `featureRows` e o id dela em `features` dos combos que o têm.
 //  - Combo em destaque (selo "Mais escolhido"): `featured: true`.
+//  - Vídeo de prévia: `video` (arquivos em public/videos/, vertical 9:16, 720x1280). Capa = o .jpg, vídeo = o .mp4.
 //  - Ordem dos combos na tela = ordem deste array (as seções de destaque alternam o lado sozinhas).
 
 export interface SpotlightItem {
@@ -32,6 +33,13 @@ export interface Spotlight {
   result: string;
 }
 
+export interface ComboVideoFiles {
+  /** Vídeo (mp4) de prévia, vertical 9:16. */
+  src: string;
+  /** Capa (jpg) mostrada antes do play e se o vídeo não carregar. */
+  poster: string;
+}
+
 export interface Combo {
   id: string;
   name: string;
@@ -47,6 +55,7 @@ export interface Combo {
   highlights: string[];
   /** Ids de `featureRows` incluídos neste combo (usado pela tabela de comparação). */
   features: string[];
+  video: ComboVideoFiles;
   spotlight: Spotlight;
 }
 
@@ -88,6 +97,7 @@ export const combos: Combo[] = [
     price: 19.9,
     highlights: ["Tickets de atendimento", "Boas-vindas", "Cargos automáticos", "Moderação", "Utilidades"],
     features: ["ticket", "welcome", "roles", "moderation", "utilities"],
+    video: { src: "/videos/combo-simples.mp4", poster: "/videos/combo-simples.jpg" },
     spotlight: {
       label: "VØID Simples",
       title: ["O essencial do seu servidor,", "pronto em minutos."],
@@ -111,6 +121,7 @@ export const combos: Combo[] = [
     featured: true,
     highlights: ["Tudo do combo Simples", "Economia e loja", "Níveis e reputação", "Sugestões e votações", "Eventos"],
     features: ["ticket", "welcome", "roles", "moderation", "utilities", "economy", "shop", "levels", "reputation", "suggestions", "polls", "events"],
+    video: { src: "/videos/combo-community.mp4", poster: "/videos/combo-community.jpg" },
     spotlight: {
       label: "VØID Community",
       title: ["Uma comunidade viva,", "do primeiro dia."],
@@ -133,6 +144,7 @@ export const combos: Combo[] = [
     price: 39.9,
     highlights: ["Status multi-servidor", "Clãs", "Sorteios", "Painel web"],
     features: ["status", "clans", "giveaways", "webpanel"],
+    video: { src: "/videos/combo-dayz.mp4", poster: "/videos/combo-dayz.jpg" },
     spotlight: {
       label: "VØID DayZ",
       title: ["Seu servidor de DayZ", "sempre à vista."],
@@ -155,6 +167,7 @@ export const combos: Combo[] = [
     price: 59.9,
     highlights: ["Clãs e times", "Recrutamento e procura de jogadores (LFG)", "Salas de voz temporárias", "Torneios e eventos", "Votação e níveis"],
     features: ["clans", "recruitment", "lfg", "tempvoice", "tournaments", "events", "polls", "levels"],
+    video: { src: "/videos/combo-server-games.mp4", poster: "/videos/combo-server-games.jpg" },
     spotlight: {
       label: "VØID Server Games",
       title: ["Times, torneios", "e jogo de verdade."],

@@ -125,6 +125,9 @@ export function PlansSection() {
                   </p>
                   {off > 0 && <span className="pl-off">-{off}%</span>}
                   <HireButton items={[{ name: `Combo ${c.name}`, price: c.price }]} label="Contratar" className="cb-btn" />
+                  <Link href={`/#previa-${c.id}`} className="cb-preview" aria-label={`Ver prévia em vídeo do combo ${c.name}`}>
+                    Ver prévia
+                  </Link>
                 </div>
               </Reveal>
             );

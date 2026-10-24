@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Check } from "lucide-react";
 import { brl } from "@/config/bots";
 import { discountPercent, type Combo } from "@/config/combos";
@@ -39,6 +40,9 @@ export function ComboCard({ combo }: { combo: Combo }) {
       </ul>
 
       <HireButton items={[{ name: `Combo ${combo.name}`, price: combo.price }]} label="Contratar" className="cb-btn" />
+      <Link href={`/#previa-${combo.id}`} className="cb-preview" aria-label={`Ver prévia em vídeo do combo ${combo.name}`}>
+        Ver prévia
+      </Link>
     </article>
   );
 }

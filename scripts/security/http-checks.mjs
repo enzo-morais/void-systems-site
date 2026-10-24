@@ -231,6 +231,23 @@ try {
   const faqPg = await pg("/faq");
   check("/faq: botão aponta para o atendimento", has(faqPg.body, `href="${SUPPORT}"`) && !has(faqPg.body, "discord.gg/voidsystems"));
 
+  console.log("\n== vídeos de prévia dos combos ==");
+  const ids = ["simples", "community", "dayz", "server-games"];
+  const videoTags = homeHtml.match(/<video[^>]*>/g) ?? [];
+  check("home: 4 vídeos, um por combo, com poster, preload=none, playsinline, controls e aria-label", videoTags.length === 4 && ids.every((id) => videoTags.some((t) => t.includes(`src="/videos/combo-${id}.mp4"`) && t.includes(`poster="/videos/combo-${id}.jpg"`) && t.includes('preload="none"') && /playsinline/i.test(t) && t.includes("controls") && t.includes('aria-label="Prévia do combo '))), `${videoTags.length} vídeos`);
+  check("nenhum vídeo toca sozinho (sem autoplay)", !videoTags.some((t) => /autoplay/i.test(t)));
+  check("cada vídeo tem seu ponto de ancoragem (#previa-...)", ids.every((id) => has(homeHtml, `id="previa-${id}"`)));
+  check("os botões de play grandes existem e têm aria-label", (homeHtml.match(/class="cv-play"/g) ?? []).length === 4 && has(homeHtml, 'aria-label="Reproduzir a prévia do combo DayZ"'));
+  const previewLinks = homeHtml.match(/href="\/#previa-[a-z-]+"/g) ?? [];
+  check("links 'Ver prévia' nos cards de combo e nos planos (4 + 4) apontando para cada vídeo", previewLinks.length === 8 && ids.every((id) => previewLinks.filter((l) => l.includes(`#previa-${id}"`)).length === 2), `${previewLinks.length} links`);
+  for (const id of ids) {
+    const mp4 = await fetch(`${BASE}/videos/combo-${id}.mp4`, { headers: { Range: "bytes=0-1023" } });
+    const jpg = await fetch(`${BASE}/videos/combo-${id}.jpg`);
+    await mp4.arrayBuffer();
+    await jpg.arrayBuffer();
+    check(`combo-${id}: vídeo responde (200/206, video/mp4) e a capa responde (200, imagem)`, (mp4.status === 200 || mp4.status === 206) && /video\/mp4/.test(mp4.headers.get("content-type") ?? "") && jpg.status === 200 && /image\/jpeg/.test(jpg.headers.get("content-type") ?? ""), `mp4 ${mp4.status} jpg ${jpg.status}`);
+  }
+
   const robots = await pg("/robots.txt");
   check("robots.txt libera o site e bloqueia painel, perfil, api e transcripts", robots.status === 200 && /Disallow: \/dashboard/.test(robots.body) && /Disallow: \/perfil/.test(robots.body) && /Disallow: \/api\//.test(robots.body) && /Disallow: \/transcript\//.test(robots.body) && /Sitemap:/.test(robots.body));
   const sm = await pg("/sitemap.xml");

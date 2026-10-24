@@ -2,11 +2,12 @@ import { Check } from "lucide-react";
 import { brl } from "@/config/bots";
 import { combos, type Combo } from "@/config/combos";
 import { ComboMockup } from "./ComboMockups";
+import { ComboVideo } from "./ComboVideo";
 import { HireButton } from "./HireButton";
 import { Reveal } from "./Reveal";
 import "./spotlight.css";
 
-/** Seção de destaque de um combo: texto de um lado e mockup de tablet do outro. `reverse` inverte os lados. */
+/** Seção de destaque de um combo: texto, vídeo de prévia (vertical) e mockup de tablet. `reverse` inverte os lados. */
 export function ComboSpotlight({ combo, reverse = false }: { combo: Combo; reverse?: boolean }) {
   const sp = combo.spotlight;
   const mockSide = reverse ? "left" : "right";
@@ -57,6 +58,13 @@ export function ComboSpotlight({ combo, reverse = false }: { combo: Combo; rever
             <div className="sp-cta">
               <HireButton items={[{ name: `Combo ${combo.name}`, price: combo.price }]} label={`Contratar por ${brl(combo.price)}/mês`} className="hero-cta hero-cta--primary" />
             </div>
+          </Reveal>
+        </div>
+
+        {/* vídeo de prévia: sempre ao lado do texto; o link "Ver prévia" dos cards rola até aqui */}
+        <div className="sp-video" id={`previa-${combo.id}`}>
+          <Reveal delay={100}>
+            <ComboVideo comboId={combo.id} name={combo.name} src={combo.video.src} poster={combo.video.poster} />
           </Reveal>
         </div>
 

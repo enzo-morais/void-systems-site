@@ -85,6 +85,18 @@
   transition: background 0.2s, transform 0.2s;
 }
 .cb-btn:hover { background: #e4e4e7; transform: translateY(-1px); }
+/* link discreto para o vídeo de prévia do combo */
+.cb-preview {
+  align-self: center;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #a1a1aa;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #3f3f46;
+  transition: color 0.2s;
+}
+.cb-preview:hover { color: #fff; text-decoration-color: #fff; }
 .cb-btn--sm { padding: 10px 14px; font-size: 14px; margin-top: 0; }
 
 /* ---- tabela de comparação ---- */

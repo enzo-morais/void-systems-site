@@ -1,0 +1,57 @@
+/* Quadro de vídeo vertical (9:16) dos combos, no estilo dos cards: borda fina, cantos arredondados, fundo escuro. */
+.cv {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0a0a0a;
+  border: 1px solid #27272a;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+}
+.cv-video,
+.cv-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0a0a0a;
+}
+.cv-video:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+/* antes do primeiro play, os controles nativos ficam escondidos (o botão grande faz o papel deles) */
+.cv--idle .cv-video::-webkit-media-controls,
+.cv--idle .cv-video::-webkit-media-controls-enclosure { display: none !important; }
+
+/* botão de play grande sobre a capa */
+.cv-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 55%);
+}
+.cv-play-btn {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #000;
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s;
+}
+.cv-play-btn svg { width: 30px; height: 30px; margin-left: 4px; fill: currentColor; }
+.cv-play:hover .cv-play-btn { transform: scale(1.06); }
+.cv-play:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 20px; }
+.cv-play:focus-visible .cv-play-btn { transform: scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-play-btn { transition: none; }
+  .cv-play:hover .cv-play-btn { transform: none; }
+}
