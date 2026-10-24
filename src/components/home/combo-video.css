@@ -10,6 +10,12 @@
   background: #0a0a0a;
   border: 1px solid #27272a;
   box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.cv:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.18), 0 0 36px rgba(255, 255, 255, 0.14);
 }
 .cv-video,
 .cv-poster {
@@ -52,6 +58,8 @@
 .cv-play:focus-visible .cv-play-btn { transform: scale(1.06); }
 
 @media (prefers-reduced-motion: reduce) {
+  .cv { transition: none; }
+  .cv:hover { transform: none; }
   .cv-play-btn { transition: none; }
   .cv-play:hover .cv-play-btn { transform: none; }
 }

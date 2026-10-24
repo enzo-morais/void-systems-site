@@ -7,14 +7,38 @@ import { HireButton } from "./HireButton";
 import { Reveal } from "./Reveal";
 import "./spotlight.css";
 
-/** Seção de destaque de um combo: texto, vídeo de prévia (vertical) e mockup de tablet. `reverse` inverte os lados. */
+/**
+ * Seção de destaque de um combo, em 2 colunas: a "cena" visual de um lado e o texto do outro.
+ * A cena é um grupo sobreposto: vídeo vertical na frente (com halo atrás), tablet maior e inclinado ao fundo
+ * e o selo de resultado cobrindo a borda do vídeo. `reverse` põe a cena à direita (alterna o ritmo da página).
+ */
 export function ComboSpotlight({ combo, reverse = false }: { combo: Combo; reverse?: boolean }) {
   const sp = combo.spotlight;
-  const mockSide = reverse ? "left" : "right";
+  // o tablet fica atrás e deslocado para fora da cena; o selo cobre a borda oposta do vídeo
+  const mockSide = reverse ? "right" : "left";
 
   return (
     <section id={`combo-${combo.id}`} className="sp-section">
       <div className={`wrap sp-grid ${reverse ? "sp-grid--rev" : ""}`}>
+        <div className={`sp-scene ${reverse ? "sp-scene--right" : ""}`}>
+          <div className="sp-halo" aria-hidden="true" />
+          <div className="sp-tablet" aria-hidden="true">
+            <ComboMockup comboId={combo.id} side={mockSide} />
+          </div>
+
+          {/* vídeo de prévia: o link "Ver prévia" dos cards rola até aqui */}
+          <div className="sp-front">
+            <div className="sp-video" id={`previa-${combo.id}`}>
+              <Reveal delay={100}>
+                <ComboVideo comboId={combo.id} name={combo.name} src={combo.video.src} poster={combo.video.poster} />
+              </Reveal>
+            </div>
+            <p className="sp-badge">
+              <Check aria-hidden="true" /> {sp.result}
+            </p>
+          </div>
+        </div>
+
         <div className="sp-text">
           <Reveal>
             <p className="sp-label">{sp.label}</p>
@@ -60,17 +84,6 @@ export function ComboSpotlight({ combo, reverse = false }: { combo: Combo; rever
             </div>
           </Reveal>
         </div>
-
-        {/* vídeo de prévia: sempre ao lado do texto; o link "Ver prévia" dos cards rola até aqui */}
-        <div className="sp-video" id={`previa-${combo.id}`}>
-          <Reveal delay={100}>
-            <ComboVideo comboId={combo.id} name={combo.name} src={combo.video.src} poster={combo.video.poster} />
-          </Reveal>
-        </div>
-
-        <Reveal delay={150} className="sp-mock">
-          <ComboMockup comboId={combo.id} side={mockSide} result={sp.result} />
-        </Reveal>
       </div>
     </section>
   );

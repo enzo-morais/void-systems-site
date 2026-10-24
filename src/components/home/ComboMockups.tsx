@@ -2,7 +2,7 @@ import { Check, Store, Trophy } from "lucide-react";
 import "./tablet.css";
 
 /** Moldura de tablet em CSS puro: borda escura arredondada, leve inclinação, reflexo e câmera. `side` é o lado da página onde ele fica. */
-export function Tablet({ side, result, children }: { side: "left" | "right"; result: string; children: React.ReactNode }) {
+export function Tablet({ side, result, children }: { side: "left" | "right"; result?: string; children: React.ReactNode }) {
   return (
     <div className={`tb tb--${side}`}>
       <div className="tb-tilt">
@@ -11,9 +11,11 @@ export function Tablet({ side, result, children }: { side: "left" | "right"; res
           <div className="tb-screen">{children}</div>
         </div>
       </div>
-      <p className="tb-result">
-        <Check aria-hidden="true" /> {result}
-      </p>
+      {result && (
+        <p className="tb-result">
+          <Check aria-hidden="true" /> {result}
+        </p>
+      )}
     </div>
   );
 }
@@ -184,7 +186,7 @@ const screens: Record<string, () => React.ReactElement> = {
 };
 
 /** Interface simulada do combo dentro do tablet. Combos novos sem interface própria ficam só com o texto. */
-export function ComboMockup({ comboId, side, result }: { comboId: string; side: "left" | "right"; result: string }) {
+export function ComboMockup({ comboId, side, result }: { comboId: string; side: "left" | "right"; result?: string }) {
   const Screen = screens[comboId];
   if (!Screen) return null;
   return (
