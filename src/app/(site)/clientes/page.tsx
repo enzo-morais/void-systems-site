@@ -1,29 +1,27 @@
-import { PageHeader } from "@/components/home/PageHeader";
-import { ClientsWall } from "@/components/home/ClientsWall";
-import { StatsSection } from "@/components/home/StatsSection";
+import { CaseNavalha } from "@/components/site/CaseNavalha";
+import { Cta } from "@/components/site/Cta";
+import { PageHead } from "@/components/site/PageHead";
+import { clientes } from "@/config/site";
 import { pageMetadata } from "@/config/seo";
-import { JoinCta } from "@/components/home/JoinCta";
 
 export const metadata = pageMetadata("clientes");
 
 export default function ClientesPage() {
   return (
     <>
-      <PageHeader
-        scene={1}
-        eyebrow="Clientes"
-        title="Servidores que"
-        accent="confiam na VØID"
-        lead="Comunidades que já rodam bots feitos pela gente, 24 horas por dia."
-      />
-      <ClientsWall />
-      <StatsSection scene={1} />
-      <JoinCta
-        scene={1}
-        title="Quer ver o seu servidor aqui?"
-        text="Fale com a gente no Discord e monte o bot que a sua comunidade precisa."
-        button="Falar no Discord"
-      />
+      <PageHead title="Quem já trabalhou com a gente" />
+      <div className="wrap">
+        <ul className="names">
+          {clientes.map((c) => (
+            <li key={c.nome}>
+              <h2>{c.nome}</h2>
+              <p>{c.oque}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <CaseNavalha />
+      <Cta title="O próximo pode ser o seu." />
     </>
   );
 }

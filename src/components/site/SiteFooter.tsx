@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { linkWhatsApp, MENSAGENS, WHATSAPP_EXIBICAO } from "@/config/contato";
-import { DISCORD_DISCLAIMER } from "@/config/legal";
+import { DISCLAIMER } from "@/config/legal";
 import { DISCORD_INVITE_URL } from "@/config/store";
 
 const columns = [
@@ -63,7 +63,7 @@ export function SiteFooter() {
             </ul>
           </nav>
         </div>
-        <p className="foot-end">© 2026 VØID Systems. {DISCORD_DISCLAIMER}</p>
+        <p className="foot-end">© 2026 VØID Systems. {DISCLAIMER}</p>
       </div>
     </footer>
   );

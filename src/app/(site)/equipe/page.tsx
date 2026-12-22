@@ -1,208 +1,160 @@
 "use client";
 
 import { useState } from "react";
-import { Reveal } from "@/components/home/Reveal";
-import { Users2, CheckCircle, ArrowRight, Loader2, Clock, Shield, Zap, Send } from "lucide-react";
 import Link from "next/link";
+import { ArrowRight, Loader2 } from "lucide-react";
+import { PageHead } from "@/components/site/PageHead";
 import { DISCORD_INVITE_URL } from "@/config/store";
 
-const inputClass = "w-full bg-[#111111] border rounded-lg px-4 py-2.5 text-sm focus:outline-none transition-colors placeholder:text-silver backdrop-blur-sm";
-
-const benefits = [
-  { icon: Zap, title: "Comissão por venda", desc: "Ganhe uma porcentagem em cada venda realizada." },
-  { icon: Shield, title: "Acesso ao painel", desc: "Ferramentas exclusivas para gerenciar vendas e clientes." },
-  { icon: Clock, title: "Horário flexível", desc: "Trabalhe no seu tempo, sem horário fixo." },
+const beneficios = [
+  { titulo: "Comissão por venda", desc: "Você ganha uma porcentagem de cada projeto que fechar." },
+  { titulo: "Acesso ao painel", desc: "Um lugar só pra acompanhar as suas vendas e os seus clientes." },
+  { titulo: "Horário flexível", desc: "Trabalhe no seu tempo, sem horário fixo." },
 ];
+
+const etapas = [
+  "Você preenche o formulário.",
+  "A gente analisa a sua candidatura.",
+  "Os aprovados são anunciados no nosso Discord.",
+  "Quem entra recebe acesso ao painel da equipe.",
+];
+
+const campos = [
+  { name: "name", label: "Seu nome", placeholder: "Nome completo", autoComplete: "name" },
+  { name: "age", label: "Idade", placeholder: "Ex.: 18", inputMode: "numeric" },
+  { name: "discord", label: "Usuário do Discord", placeholder: "Ex.: usuario" },
+  { name: "discordId", label: "ID do Discord", placeholder: "Ex.: 123456789012345678", inputMode: "numeric" },
+  { name: "why", label: "Por que você quer fazer parte da equipe?", placeholder: "Conte um pouco da sua motivação", rows: 3 },
+  { name: "experience", label: "Tem experiência com vendas ou atendimento?", placeholder: "Conte o que você já fez", rows: 3 },
+  { name: "hours", label: "Quantas horas por dia pode dedicar?", placeholder: "Ex.: 2 a 4 horas", wide: true },
+  { name: "extra", label: "Quer dizer mais alguma coisa? (opcional)", rows: 2, optional: true },
+] as const satisfies readonly {
+  name: string;
+  label: string;
+  placeholder?: string;
+  autoComplete?: string;
+  inputMode?: "numeric";
+  rows?: number;
+  wide?: boolean;
+  optional?: boolean;
+}[];
 
 export default function EquipePage() {
   const [started, setStarted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-  const [name, setName] = useState("");
-  const [age, setAge] = useState("");
-  const [discordId, setDiscordId] = useState("");
-  const [discord, setDiscord] = useState("");
-  const [why, setWhy] = useState("");
-  const [experience, setExperience] = useState("");
-  const [hours, setHours] = useState("");
-  const [extra, setExtra] = useState("");
+  // guarda as respostas para não perder nada ao clicar em "Voltar"
+  const [values, setValues] = useState<Record<string, string>>({});
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true); setError("");
-
-    const res = await fetch("/api/public/applications", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, age, discordId, discord, why, experience, hours, extra }),
-    });
-
-    setLoading(false);
-    if (res.ok) {
-      setSubmitted(true);
-    } else {
-      const data = await res.json();
-      setError(data.error || "Erro ao enviar formulário");
+    setLoading(true);
+    setError("");
+    const body = Object.fromEntries(campos.map((c) => [c.name, values[c.name] ?? ""]));
+    try {
+      const res = await fetch("/api/public/applications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (res.ok) setSubmitted(true);
+      else setError((await res.json().catch(() => null))?.error || "Não foi possível enviar. Tente de novo.");
+    } catch {
+      setError("Sem conexão. Confira a internet e tente de novo.");
     }
+    setLoading(false);
+  }
+
+  if (submitted) {
+    return (
+      <>
+        <PageHead title="Candidatura enviada" lead="A gente vai analisar com calma. Os aprovados são anunciados no nosso Discord, então fique de olho por lá." />
+        <div className="wrap btns">
+          <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className="btn p big">
+            Ir para o Discord
+          </a>
+          <Link href="/" className="btn s big">
+            Voltar ao início
+          </Link>
+        </div>
+      </>
+    );
+  }
+
+  if (started) {
+    return (
+      <>
+        <PageHead title="Sua candidatura" />
+        <div className="wrap">
+          <form onSubmit={handleSubmit} className="glass acc form">
+            {campos.map((c) => {
+              const opts: { rows?: number; wide?: boolean; optional?: boolean; placeholder?: string; autoComplete?: string; inputMode?: "numeric" } = c;
+              const shared = {
+                id: `eq-${c.name}`,
+                name: c.name,
+                value: values[c.name] ?? "",
+                required: !opts.optional,
+                placeholder: opts.placeholder,
+                onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setValues((v) => ({ ...v, [c.name]: e.target.value })),
+              };
+              return (
+                <div key={c.name} className={`fld${opts.rows || opts.wide ? " wide" : ""}`}>
+                  <label htmlFor={shared.id}>{c.label}</label>
+                  {opts.rows ? <textarea {...shared} rows={opts.rows} /> : <input type="text" {...shared} autoComplete={opts.autoComplete} inputMode={opts.inputMode} />}
+                </div>
+              );
+            })}
+            <p className="form-err wide" role="alert">
+              {error}
+            </p>
+            <div className="wide form-end">
+              <p>
+                Usamos estes dados só para analisar a sua candidatura. Saiba mais na{" "}
+                <Link href="/privacidade" className="lk">
+                  Política de Privacidade
+                </Link>
+                .
+              </p>
+              <div className="btns">
+                <button type="button" onClick={() => setStarted(false)} className="btn s">
+                  Voltar
+                </button>
+                <button type="submit" disabled={loading} className="btn p">
+                  {loading && <Loader2 size={18} className="animate-spin" aria-hidden="true" />}
+                  {loading ? "Enviando" : "Enviar candidatura"}
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </>
+    );
   }
 
   return (
     <>
-      <main className="pt-36 pb-24 wrap min-h-screen">
-
-        {!started && !submitted && (
-          <>
-            <Reveal className="mb-14">
-              <p className="eyebrow-l">Faça parte</p>
-              <h1 className="sec-title mt-3">Entre para a Equipe</h1>
-              <p className="sec-lead mt-4">
-                Estamos sempre em busca de pessoas comprometidas para fazer parte da VØID Systems. Veja como funciona e candidate-se.
-              </p>
-            </Reveal>
-
-            {/* Como funciona */}
-            <Reveal>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
-                {benefits.map((b) => (
-                  <div key={b.title} className="panel p-8">
-                    <b.icon className="w-7 h-7 text-white/60 mb-4" />
-                    <h3 className="text-sm font-semibold mb-1">{b.title}</h3>
-                    <p className="text-xs text-silver">{b.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-
-            <Reveal>
-              <div className="panel p-8">
-                <h2 className="text-lg font-semibold mb-4">Como funciona?</h2>
-                <div className="space-y-3 mb-8">
-                  {[
-                    "Preencha o formulário com suas informações",
-                    "Nossa equipe vai analisar sua candidatura",
-                    "Os aprovados serão anunciados no canal do Discord",
-                    "Após aprovado, você recebe acesso ao painel staff",
-                  ].map((step, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <div className="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-[10px] font-bold" style={{ backgroundColor: "rgba(255,255,255,0.06)" }}>{i + 1}</div>
-                      <p className="text-sm text-silver">{step}</p>
-                    </div>
-                  ))}
-                </div>
-                <button
-                  onClick={() => setStarted(true)}
-                  className="bg-white text-black font-medium px-8 py-3 rounded-lg transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] flex items-center gap-2 cursor-pointer"
-                >
-                  Iniciar formulário <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </Reveal>
-          </>
-        )}
-
-        {started && !submitted && (
-          <Reveal>
-            <div className="max-w-3xl">
-              <h1 className="text-2xl font-bold mb-2 flex items-center gap-2"><Users2 className="w-6 h-6" /> Formulário de Candidatura</h1>
-              <p className="text-xs text-silver mb-8">Preencha todos os campos com atenção</p>
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs text-silver mb-1.5">Seu nome *</label>
-                    <input type="text" value={name} onChange={(e) => setName(e.target.value)} required placeholder="Nome completo" className={inputClass} style={{ borderColor: "rgba(255,255,255,0.1)" }} />
-                  </div>
-                  <div>
-                    <label className="block text-xs text-silver mb-1.5">Idade *</label>
-                    <input type="text" value={age} onChange={(e) => setAge(e.target.value)} required placeholder="Ex: 18" className={inputClass} style={{ borderColor: "rgba(255,255,255,0.1)" }} />
-                  </div>
-                  <div>
-                    <label className="block text-xs text-silver mb-1.5">Seu Discord (user) *</label>
-                    <input type="text" value={discord} onChange={(e) => setDiscord(e.target.value)} required placeholder="Ex: usuario" className={inputClass} style={{ borderColor: "rgba(255,255,255,0.1)" }} />
-                  </div>
-                  <div>
-                    <label className="block text-xs text-silver mb-1.5">Seu Discord ID *</label>
-                    <input type="text" value={discordId} onChange={(e) => setDiscordId(e.target.value)} required placeholder="Ex: 123456789012345678" className={inputClass} style={{ borderColor: "rgba(255,255,255,0.1)" }} />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs text-silver mb-1.5">Por que quer fazer parte da equipe? *</label>
-                  <textarea value={why} onChange={(e) => setWhy(e.target.value)} required placeholder="Conte um pouco sobre sua motivação..." rows={3}
-                    className={inputClass + " resize-none"} style={{ borderColor: "rgba(255,255,255,0.1)" }} />
-                </div>
-
-                <div>
-                  <label className="block text-xs text-silver mb-1.5">Tem experiência com vendas ou atendimento? *</label>
-                  <textarea value={experience} onChange={(e) => setExperience(e.target.value)} required placeholder="Descreva sua experiência..." rows={3}
-                    className={inputClass + " resize-none"} style={{ borderColor: "rgba(255,255,255,0.1)" }} />
-                </div>
-
-                <div>
-                  <label className="block text-xs text-silver mb-1.5">Quantas horas por dia pode dedicar? *</label>
-                  <input type="text" value={hours} onChange={(e) => setHours(e.target.value)} required placeholder="Ex: 2-4 horas" className={inputClass} style={{ borderColor: "rgba(255,255,255,0.1)" }} />
-                </div>
-
-                <div>
-                  <label className="block text-xs text-silver mb-1.5">Algo mais que queira dizer?</label>
-                  <textarea value={extra} onChange={(e) => setExtra(e.target.value)} placeholder="Opcional" rows={2}
-                    className={inputClass + " resize-none"} style={{ borderColor: "rgba(255,255,255,0.1)" }} />
-                </div>
-
-                {error && <p className="text-red-400 text-sm">{error}</p>}
-
-                <p className="text-xs leading-relaxed text-zinc-500">
-                  Usamos os dados deste formulário só para analisar a sua candidatura. Saiba mais na{" "}
-                  <Link href="/privacidade" className="underline underline-offset-2 hover:text-white">Política de Privacidade</Link>.
-                </p>
-
-                <div className="flex items-center gap-3 pt-2">
-                  <button type="submit" disabled={loading}
-                    className="bg-white text-black font-medium px-8 py-3 rounded-lg transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] disabled:opacity-50 flex items-center gap-2 cursor-pointer"
-                  >
-                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                    {loading ? "Enviando..." : "Enviar candidatura"}
-                  </button>
-                  <button type="button" onClick={() => setStarted(false)} className="text-xs text-silver hover:text-white transition-colors cursor-pointer">Voltar</button>
-                </div>
-              </form>
+      <PageHead title="Venda com a gente" lead="Procuramos pessoas pra apresentar os nossos sites e a automação de WhatsApp a pequenos negócios." />
+      <div className="wrap g12 split">
+        <div className="split-head">
+          <ol className="todo">
+            {etapas.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ol>
+          <button type="button" onClick={() => setStarted(true)} className="btn p big">
+            Iniciar formulário <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        </div>
+        <dl className="split-body glass acc pairs">
+          {beneficios.map((b) => (
+            <div key={b.titulo}>
+              <dt>{b.titulo}</dt>
+              <dd>{b.desc}</dd>
             </div>
-          </Reveal>
-        )}
-
-        {submitted && (
-          <Reveal className="py-20 flex flex-col items-start justify-center min-h-[60vh]">
-            <div className="inline-flex p-4 rounded-2xl mb-6" style={{ backgroundColor: "rgba(34,197,94,0.1)" }}>
-              <CheckCircle className="w-10 h-10 text-green-400" />
-            </div>
-            <h1 className="text-3xl font-bold mb-3">Candidatura enviada!</h1>
-            <p className="text-silver max-w-md mb-2">
-              Sua candidatura foi recebida e será analisada pela nossa equipe.
-            </p>
-            <p className="text-silver text-sm max-w-md mb-8">
-              Fique de olho no canal de anúncios do nosso Discord — os aprovados serão divulgados lá.
-            </p>
-            <div className="flex items-center gap-3">
-              <a
-                href={DISCORD_INVITE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-black font-medium px-6 py-3 rounded-lg transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] text-sm"
-              >
-                Ir para o Discord <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link
-                href="/"
-                className="text-xs text-silver hover:text-white transition-colors px-4 py-3"
-              >
-                Voltar ao início
-              </Link>
-            </div>
-          </Reveal>
-        )}
-      </main>
+          ))}
+        </dl>
+      </div>
     </>
   );
 }

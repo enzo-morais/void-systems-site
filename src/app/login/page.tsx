@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, Suspense } from "react";
 import Link from "next/link";
 import { AlertCircle, ChevronDown, Eye, EyeOff, Loader2, Mail } from "lucide-react";
-import { clients } from "@/config/home";
+import { clientes } from "@/config/site";
 import { DISCORD_INVITE_URL } from "@/config/store";
 import "@/components/home/home.css";
 import { safeCallbackPath } from "@/lib/safe-redirect";
@@ -118,7 +118,7 @@ function LoginContent() {
 
   // nomes dos clientes alternando em fade
   useEffect(() => {
-    const id = window.setInterval(() => setClientIdx((i) => (i + 1) % clients.length), 2600);
+    const id = window.setInterval(() => setClientIdx((i) => (i + 1) % clientes.length), 2600);
     return () => window.clearInterval(id);
   }, []);
 
@@ -457,11 +457,11 @@ function LoginContent() {
 
       {/* lado direito: o logo de partículas é desenhado pelo fundo; aqui ficam só a frase e os clientes */}
       <div className="lg-side" aria-hidden="false">
-        <p className="lg-phrase font-display">Seu servidor rodando sozinho, 24 horas.</p>
+        <p className="lg-phrase font-display">Seu negócio no ar, 24 horas.</p>
         <p className="lg-used">
-          <span className="lg-used-static">Usado por {clients.join(", ")}</span>
+          <span className="lg-used-static">Usado por {clientes.map((c) => c.nome).join(", ")}</span>
           <span className="lg-used-rot">
-            Usado por <b key={clientIdx}>{clients[clientIdx]}</b>
+            Usado por <b key={clientIdx}>{clientes[clientIdx].nome}</b>
           </span>
         </p>
       </div>

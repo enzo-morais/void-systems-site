@@ -45,7 +45,7 @@
 .lg .demo-chat { grid-column: 1 / 8; padding: clamp(16px, 1.8vw, 32px); }
 .lg .demo-side { grid-column: 8 / 13; display: flex; flex-direction: column; gap: 20px; }
 .lg .demo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-bottom: 16px; font-size: 17px; font-weight: 500; }
-.lg .demo-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 9999px; font-size: 14px; font-weight: 500; background: rgba(255, 255, 255, 0.08); cursor: pointer; transition: background 0.3s var(--spring); }
+.lg .demo-btn { flex-shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 9999px; font-size: 14px; font-weight: 500; background: rgba(255, 255, 255, 0.08); cursor: pointer; transition: background 0.3s var(--spring); }
 .lg .demo-btn:hover { background: rgba(255, 255, 255, 0.16); }
 .lg .msgs { display: grid; gap: 10px; }
 .lg .msg { position: relative; display: flex; }
@@ -100,6 +100,7 @@
 /* ---- título à esquerda, conteúdo à direita ---- */
 .lg .split { row-gap: 32px; align-items: start; }
 .lg .split-head { grid-column: 1 / 5; }
+.lg .sec .split-head h2 { font-size: clamp(38px, 4.4vw, 88px); }
 .lg .split-head > p { max-width: 34ch; margin-top: 16px; color: #b8b8b8; font-size: 17px; }
 .lg .split-body { grid-column: 5 / 13; }
 
@@ -150,3 +151,69 @@
 @media (max-width: 380px) {
   .lg .btn.big { padding: 0 18px; font-size: 16px; }
 }
+
+/* linhas largas: passos de /como-funciona e textos de /sobre */
+.lg .rows > * { padding: clamp(28px, 3.4vw, 60px) 0; border-top: 1px solid rgba(255, 255, 255, 0.24); }
+.lg .rows-n { grid-column: 1 / 3; font-size: clamp(64px, 7vw, 144px); font-weight: 500; letter-spacing: -0.06em; line-height: 0.8; font-variant-numeric: tabular-nums; }
+.lg .rows h2 { grid-column: 3 / 7; font-size: clamp(30px, 3.2vw, 64px); }
+.lg .rows .rows-text h2 { grid-column: 1 / 6; }
+.lg .rows .g12 > div { grid-column: 7 / 13; max-width: 60ch; color: #b8b8b8; font-size: 17px; }
+.lg .rows-lead { color: var(--ink); font-size: clamp(18px, 1.5vw, 24px); line-height: 1.45; }
+.lg .rows-lead + p { margin-top: 14px; }
+
+.lg .pairs { padding: 8px clamp(18px, 2.4vw, 40px); }
+.lg .pairs > div { padding: 24px 0; }
+.lg .pairs > div + div { border-top: 1px solid var(--line); }
+.lg .pairs dt { font-size: clamp(20px, 1.8vw, 30px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; }
+.lg .pairs dd { margin-top: 6px; color: var(--soft); font-size: 17px; }
+
+.lg .names li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; padding: clamp(20px, 2.4vw, 40px) 0; border-top: 1px solid rgba(255, 255, 255, 0.24); }
+.lg .names li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.24); }
+.lg .names h2 { font-size: clamp(38px, 5.4vw, 104px); letter-spacing: -0.05em; }
+.lg .names p { font-size: clamp(17px, 1.5vw, 24px); color: #c6c6c6; }
+
+.lg .notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding: clamp(24px, 2.6vw, 44px); color: var(--soft); }
+.lg .notice > div:first-child { flex: 1 1 340px; max-width: 820px; }
+.lg .notice-t { margin-bottom: 8px; color: var(--ink); font-size: clamp(22px, 2vw, 34px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+
+.lg .todo { display: grid; gap: 12px; margin-bottom: 32px; counter-reset: t; font-size: 17px; }
+.lg .todo li { counter-increment: t; display: flex; gap: 16px; }
+.lg .todo li::before { content: counter(t); color: #a8a8a8; font-variant-numeric: tabular-nums; }
+
+/* textos legais: aqui o texto fica sobre fundo escuro sólido, para leitura longa */
+.lg .legal { align-items: start; }
+.lg .legal nav { grid-column: 1 / 5; position: sticky; top: 112px; font-size: 15px; color: #b8b8b8; }
+.lg .legal nav a { display: block; padding: 6px 0; }
+.lg .legal nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.lg .legal-text { grid-column: 5 / 13; padding: clamp(22px, 3.4vw, 64px); background: rgba(14, 14, 14, 0.88); border-radius: 32px; }
+.lg .legal-text section + section { margin-top: 44px; }
+.lg .legal-text h2 { margin-bottom: 14px; font-size: clamp(21px, 1.6vw, 28px); line-height: 1.2; }
+.lg .legal-text p, .lg .legal-text ul { max-width: 76ch; color: #c6c6c6; }
+.lg .legal-text h2 ~ * + * { margin-top: 12px; }
+.lg .legal-text ul { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
+
+/* formulário */
+.lg .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: clamp(20px, 2.6vw, 48px); }
+.lg .form .wide { grid-column: 1 / -1; }
+.lg .fld label { display: block; margin-bottom: 8px; font-size: 15px; color: var(--soft); }
+.lg .fld input, .lg .fld textarea { display: block; width: 100%; min-height: 52px; padding: 13px 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24); font-size: 16px; line-height: 1.6; }
+.lg .fld textarea { resize: vertical; }
+.lg .fld ::placeholder { color: #a0a0a0; opacity: 1; }
+.lg .form-err:empty { display: none; }
+.lg .form-err { color: #ffb4ab; }
+.lg .form-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
+.lg .form-end > p { flex: 1 1 280px; max-width: 56ch; }
+
+/* cartões e tabela dos bots, no mesmo vidro escuro */
+.lg .bc, .lg .ct-wrap { border-radius: 24px; background: rgba(14, 14, 14, 0.72); border-color: rgba(255, 255, 255, 0.18); backdrop-filter: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+
+.lg .ct-combo-name { font-family: inherit; font-weight: 500; letter-spacing: -0.02em; }
+
+@media (max-width: 1080px) {
+  .lg .rows-n { grid-column: 1 / 4; }
+  .lg .rows h2 { grid-column: 4 / 13; align-self: end; }
+  .lg .rows .rows-text h2, .lg .rows .g12 > div { grid-column: 1 / -1; }
+  .lg .legal nav { display: none; }
+  .lg .legal-text { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) { .lg .form { grid-template-columns: minmax(0, 1fr); } .lg .form-end .btn { flex: 1; } .lg .form-end .btns { width: 100%; } }
