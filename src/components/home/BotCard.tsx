@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import type { PointerEvent } from "react";
-import { Calculator, Check, Activity, ClipboardList, Clock, Megaphone, ShieldCheck, Sparkles, Swords, Ticket, UserPlus, type LucideIcon } from "lucide-react";
-import { formatPrice, type Badge, type BotIcon, type BotItem } from "@/config/bots";
+import { Activity, ClipboardList, Clock, Megaphone, ShieldCheck, Sparkles, Swords, Ticket, UserPlus, type LucideIcon } from "lucide-react";
+import { type Badge, type BotIcon, type BotItem } from "@/config/bots";
 import { BotDemo } from "./BotDemo";
-import { HireButton } from "./HireButton";
 import "./bot-card.css";
 
 const icons: Record<BotIcon, LucideIcon> = {
@@ -26,8 +25,7 @@ const badgeStyle: Record<Badge, { bg: string; color: string }> = {
   Novo: { bg: "transparent", color: "#d4d4d8" },
 };
 
-export function BotCard({ bot, inCart = false, onToggle }: { bot: BotItem; inCart?: boolean; onToggle?: () => void }) {
-  const price = formatPrice(bot.price);
+export function BotCard({ bot }: { bot: BotItem }) {
   const Icon = icons[bot.icon];
 
   // posição do cursor dentro do card, usada pelo brilho da borda
@@ -72,29 +70,9 @@ export function BotCard({ bot, inCart = false, onToggle }: { bot: BotItem; inCar
         <BotDemo bot={bot} />
 
         <div className="mt-auto pt-5 flex flex-wrap items-end justify-between gap-3">
-          <p className="text-white">
-            <span className={`font-mono ${price.suffix ? "text-xl font-semibold" : "text-base font-medium"}`}>{price.main}</span>
-            {price.suffix && <span className="font-mono text-sm text-silver/80">{price.suffix}</span>}
-          </p>
-          {onToggle ? (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={onToggle}
-                aria-pressed={inCart}
-                aria-label={inCart ? "Remover da calculadora de desconto" : "Adicionar à calculadora de desconto"}
-                title={inCart ? "Remover da calculadora de desconto" : "Adicionar à calculadora de desconto"}
-                className={`bc-calc ${inCart ? "bc-calc--on" : ""}`}
-              >
-                {inCart ? <Check className="w-4 h-4" /> : <Calculator className="w-4 h-4" />}
-              </button>
-              <HireButton items={[{ name: bot.name, price: bot.price }]} className="bc-buy" />
-            </div>
-          ) : (
-            <Link href={`/bots/${bot.id}`} className="bc-buy">
-              Ver detalhes
-            </Link>
-          )}
+          <Link href={`/bots/${bot.id}`} className="btn s" aria-label={`Ver detalhes: ${bot.name}`}>
+            Ver detalhes
+          </Link>
         </div>
       </div>
     </article>

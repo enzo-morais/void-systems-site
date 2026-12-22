@@ -45,12 +45,8 @@ export function ProfileBots() {
 
   useEffect(() => {
     const preview = process.env.NODE_ENV !== "production" && new URLSearchParams(window.location.search).get("preview") === "1";
-    if (preview) {
-      setBots(DEV_PREVIEW);
-      return;
-    }
-    fetch("/api/bots")
-      .then((r) => (r.ok ? r.json() : { bots: [] }))
+    const load: Promise<{ bots?: ClientBot[] }> = preview ? Promise.resolve({ bots: DEV_PREVIEW }) : fetch("/api/bots").then((r) => (r.ok ? r.json() : { bots: [] }));
+    load
       .then((d) => setBots(d.bots ?? []))
       .catch(() => setBots([]));
   }, []);
@@ -69,8 +65,7 @@ export function ProfileBots() {
       {bots !== null && bots.length === 0 && (
         <div className="panel p-8 text-center">
           <Bot className="w-9 h-9 mx-auto mb-3 text-silver/70" />
-          <p className="text-sm text-silver/85">Você ainda não tem bots contratados.</p>
-          <Link href="/bots" className="pt-btn pt-btn--primary mt-4">Ver bots</Link>
+          <p className="text-sm text-silver/85">Você não tem bots contratados.</p>
         </div>
       )}
 

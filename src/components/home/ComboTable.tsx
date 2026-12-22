@@ -1,7 +1,5 @@
 import { Check } from "lucide-react";
-import { brl } from "@/config/bots";
 import { combos, featureRows } from "@/config/combos";
-import { HireButton } from "./HireButton";
 import "./combos.css";
 
 /** Tabela de comparação: recursos nas linhas, combos nas colunas, check ou traço. Rola só dentro da própria caixa em telas estreitas. */
@@ -18,10 +16,6 @@ export function ComboTable() {
             {combos.map((c) => (
               <th scope="col" key={c.id} className="ct-combo">
                 <span className="ct-combo-name">{c.name}</span>
-                <span className="ct-combo-price">
-                  {brl(c.price)}
-                  <small>/mês</small>
-                </span>
               </th>
             ))}
           </tr>
@@ -55,16 +49,6 @@ export function ComboTable() {
             </tr>
           ))}
         </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row" className="ct-feature" />
-            {combos.map((c) => (
-              <td key={c.id} className="ct-cell">
-                <HireButton items={[{ name: `Combo ${c.name}`, price: c.price }]} label="Contratar" className="cb-btn cb-btn--sm" />
-              </td>
-            ))}
-          </tr>
-        </tfoot>
       </table>
     </div>
   );

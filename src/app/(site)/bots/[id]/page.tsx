@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { bots, formatPrice } from "@/config/bots";
+import { bots } from "@/config/bots";
 import { buildMetadata } from "@/config/seo";
-import { KineticTitle } from "@/components/home/KineticTitle";
-import { Reveal } from "@/components/home/Reveal";
-import { HireButton } from "@/components/home/HireButton";
+import { BotsNotice } from "@/components/site/BotsNotice";
 import { BotDemo } from "@/components/home/BotDemo";
 import "@/components/home/bot-card.css";
-import "@/components/home/hero.css";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -20,29 +17,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const bot = bots.find((b) => b.id === id);
   if (!bot) return {};
-  return buildMetadata({ title: `${bot.name} — VØID Systems`, description: bot.description }, `/bots/${bot.id}`);
+  return buildMetadata({ title: `${bot.name} — VØID Systems`, description: bot.description }, `/bots/${bot.id}`, false);
 }
 
 export default async function BotDetailPage({ params }: Props) {
   const { id } = await params;
   const bot = bots.find((b) => b.id === id);
   if (!bot) notFound();
-  const price = formatPrice(bot.price);
 
   return (
-    <section className="pt-36 pb-24">
+    <section className="page">
       {/* duas colunas encostadas nas margens: texto à esquerda, demonstração à direita */}
       <div className="wrap grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-20">
         <div>
-          <Reveal>
-            <Link href="/bots" className="font-mono text-xs uppercase tracking-[0.2em] text-silver hover:text-white transition-colors">
-              ← Todos os bots
-            </Link>
-          </Reveal>
-          <KineticTitle as="h1" className="mt-5 text-4xl sm:text-6xl 2xl:text-7xl font-bold tracking-tight leading-[1.05] text-white">
-            {bot.name}
-          </KineticTitle>
-          <Reveal delay={150}>
+          <Link href="/bots" className="lk">
+            ← Todos os bots
+          </Link>
+          <h1 className="mt-5 text-5xl sm:text-7xl">{bot.name}</h1>
             <p className="mt-5 text-base sm:text-lg text-silver max-w-xl">{bot.description}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {bot.tags.map((tag) => (
@@ -56,27 +47,16 @@ export default async function BotDetailPage({ params }: Props) {
                 </span>
               )}
             </div>
-          </Reveal>
         </div>
-
-        <Reveal className="w-full max-w-2xl lg:ml-auto">
           <div className="bc">
             <div className="bc-inner">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver">O bot em ação</p>
               <BotDemo bot={bot} autoplay />
-              <div className="mt-6 flex items-end justify-between gap-4">
-                <p className="text-white">
-                  <span className={`font-mono ${price.suffix ? "text-3xl font-semibold" : "text-xl font-medium"}`}>{price.main}</span>
-                  {price.suffix && <span className="font-mono text-sm text-silver">{price.suffix}</span>}
-                </p>
-                <HireButton items={[{ name: bot.name, price: bot.price }]} />
-              </div>
-              <Link href="/bots#bots-avulsos" className="mt-5 block text-sm text-silver hover:text-white transition-colors underline underline-offset-4 decoration-white/30">
-                Calcular desconto com outros bots →
-              </Link>
             </div>
           </div>
-        </Reveal>
+      </div>
+      <div className="wrap mt-16">
+        <BotsNotice />
       </div>
     </section>
   );
