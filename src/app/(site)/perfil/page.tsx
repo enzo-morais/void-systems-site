@@ -121,7 +121,7 @@ export default function PerfilPage() {
 
   return (
     <>
-      <main className="pt-36 pb-24 wrap min-h-screen pt">
+      <div className="page wrap pt">
         <h1 className="text-2xl font-bold mb-8 flex items-center gap-2"><User className="w-6 h-6" /> Meu Perfil</h1>
 
         {/* Profile info */}
@@ -303,7 +303,7 @@ export default function PerfilPage() {
             )}
           </div>
         )}
-      </main>
+      </div>
     </>
   );
 }

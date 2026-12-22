@@ -3,10 +3,8 @@ import { redirect } from "next/navigation";
 import { authOptions, isStaffMember } from "@/lib/auth-options";
 import { DiscloudBots } from "@/components/dashboard/discloud-bots";
 import { DashboardShell } from "@/components/dashboard/shell";
-import { HomeHeader } from "@/components/home/HomeHeader";
-import { Footer } from "@/components/home/Footer";
+import { SiteShell } from "@/components/site/SiteShell";
 import type { Metadata } from "next";
-import "@/components/home/home.css";
 
 export const metadata: Metadata = {
   title: "Bots hospedados — VØID Systems",
@@ -30,14 +28,10 @@ export default async function DiscloudDashboard() {
   }
 
   return (
-    <div className="site-root pt">
-      <HomeHeader />
-      <main className="relative z-10 pt-28 pb-16">
+    <SiteShell>
+      <div className="pt page">
         <DiscloudBots />
-      </main>
-      <div className="relative z-10">
-        <Footer />
       </div>
-    </div>
+    </SiteShell>
   );
 }

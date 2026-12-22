@@ -1,11 +1,17 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import "./mesh-background.css";
 
+const ROUTES = ["/dashboard", "/discloud", "/login"];
+
 /**
- * Fundo do site todo: gradient mesh preto e branco. Base #050505 e algumas manchas grandes e desfocadas, em branco e cinza
- * com opacidade baixa (nunca acima de 12%), que flutuam bem devagar. Só CSS: nada de canvas nem JavaScript.
- * O login usa o motor de partículas (VoidBackground) no lugar, só para o logo animado.
+ * Fundo do painel da equipe e do login: gradient mesh preto e branco, só CSS. Base #050505 e algumas manchas grandes e
+ * desfocadas que flutuam bem devagar. O site público usa o fundo líquido (src/components/site/LiquidBackground.tsx).
  */
 export function MeshBackground() {
+  const pathname = usePathname();
+  if (!ROUTES.some((r) => pathname.startsWith(r))) return null;
   return (
     <div className="mesh" aria-hidden="true">
       <i className="mesh-blob mesh-b1" />

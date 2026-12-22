@@ -11,10 +11,12 @@ import { pages, themeColor } from "@/config/seo";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-// Fontes do site novo (Fontshare), servidas do próprio projeto: títulos e texto.
+// Fontes do painel e do login (Fontshare), servidas do próprio projeto. O site usa a fonte do sistema com Inter de reserva,
+// por isso estas não são pré-carregadas.
 const clash = localFont({
   variable: "--font-clash",
   display: "swap",
+  preload: false,
   src: [
     { path: "../fonts/ClashDisplay-500.woff2", weight: "500", style: "normal" },
     { path: "../fonts/ClashDisplay-600.woff2", weight: "600", style: "normal" },
@@ -24,6 +26,7 @@ const clash = localFont({
 const satoshi = localFont({
   variable: "--font-satoshi",
   display: "swap",
+  preload: false,
   src: [
     { path: "../fonts/Satoshi-400.woff2", weight: "400", style: "normal" },
     { path: "../fonts/Satoshi-500.woff2", weight: "500", style: "normal" },
@@ -48,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" suppressHydrationWarning className={`${inter.variable} ${geistMono.variable} ${clash.variable} ${satoshi.variable}`}>
       <body suppressHydrationWarning className="min-h-screen bg-background text-foreground font-sans antialiased">
         <Providers>
-          {/* o fundo fica no layout raiz: gradient mesh em todas as páginas; o login troca por partículas */}
+          {/* fundos do painel da equipe (gradient mesh) e do login (partículas); o site tem o fundo líquido, em SiteShell */}
           <MeshBackground />
           <VoidBackgroundClient />
           {children}
