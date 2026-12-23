@@ -9,7 +9,7 @@ const blocos = [
     titulo: "O que a gente faz",
     texto: [
       "A VØID Systems cria sites e automação de WhatsApp para pequenos negócios: barbearia, lava-car, lanchonete, loja e quem mais atende gente todo dia.",
-      "O site mostra o seu trabalho e deixa o cliente marcar horário. No WhatsApp, a IA responde, marca, remarca e cancela, sempre pedindo confirmação. E você acompanha a agenda pelo painel.",
+      "O cliente marca o horário sozinho e você acompanha a agenda pelo painel.",
     ],
   },
   {

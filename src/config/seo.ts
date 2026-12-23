@@ -27,8 +27,8 @@ export interface PageSeo {
 /** Título e descrição de cada página pública. A chave é o nome usado em pageMetadata("..."). */
 export const pages = {
   home: {
-    title: "VØID Systems: sites e atendimento com IA no WhatsApp",
-    description: "Sites, agendamento online e atendimento com IA no WhatsApp para pequenos negócios. O cliente marca sozinho e você acompanha pelo painel. Peça um orçamento.",
+    title: "VØID Systems: sites para pequenos negócios",
+    description: "Sites com agenda online, feitos sob medida para pequenos negócios. Peça um orçamento.",
   },
   bots: {
     title: "Bots de Discord | VØID Systems",
@@ -40,11 +40,11 @@ export const pages = {
   },
   clientes: {
     title: "Clientes | VØID Systems",
-    description: "Quem já trabalhou com a VØID Systems e a Navalha Studio, projeto demonstrativo com site, agendamento e IA no WhatsApp.",
+    description: "Quem já trabalhou com a VØID Systems e a Navalha Studio, projeto demonstrativo de site com agenda online.",
   },
   faq: {
     title: "Dúvidas | VØID Systems",
-    description: "Prazo, pagamento, agendamento online e atendimento com IA no WhatsApp: as dúvidas mais comuns antes de contratar.",
+    description: "Prazo, preço, pagamento e agenda online: as dúvidas mais comuns antes de contratar.",
   },
   sobre: {
     title: "Sobre | VØID Systems",

@@ -15,11 +15,11 @@ export function CaseNavalha() {
         </div>
         <div className="case-text">
           <h2 id="titulo-exemplo">Navalha Studio</h2>
-          <p>Site de barbearia com agendamento online e atendimento com IA no WhatsApp, funcionando junto. Abre e marca um horário pra testar.</p>
-          <a href={CASE_URL} target="_blank" rel="noopener noreferrer" className="btn p big">
+          <p>Um site de barbearia com agenda online. Abre e marca um horário pra testar.</p>
+          <a href={CASE_URL} target="_blank" rel="noopener noreferrer" className="btn p">
             Abrir o site <ArrowUpRight size={18} aria-hidden="true" />
           </a>
-          <p className="case-note">Projeto demonstrativo: a barbearia, os nomes e os preços são de exemplo.</p>
+          <p className="case-note">Projeto demonstrativo, com nomes e preços de exemplo.</p>
         </div>
       </div>
     </section>

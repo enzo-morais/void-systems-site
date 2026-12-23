@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Bell, RotateCcw, SkipForward } from "lucide-react";
+import { RotateCcw, SkipForward } from "lucide-react";
 
 interface Message {
   from: "cliente" | "ia";
@@ -13,12 +13,12 @@ interface Message {
 }
 
 const messages: Message[] = [
-  { from: "cliente", at: 1, text: "Oi, tem horário sexta de tarde pra cortar o cabelo?" },
-  { from: "ia", at: 3, text: "Oi! Na sexta à tarde estes estão livres. Qual fica melhor?", slots: ["14:00", "15:30", "17:00"] },
+  { from: "cliente", at: 1, text: "Oi, tem horário sexta à tarde?" },
+  { from: "ia", at: 3, text: "Tem sim! Qual fica melhor?", slots: ["14:00", "15:30", "17:00"] },
   { from: "cliente", at: 4, text: "15:30" },
   { from: "ia", at: 6, text: "Corte na sexta, às 15:30. Posso confirmar?" },
   { from: "cliente", at: 7, text: "Pode sim" },
-  { from: "ia", at: 9, text: "Marcado! Sexta, às 15:30. Uma hora antes eu te lembro por aqui." },
+  { from: "ia", at: 9, text: "Marcado! Uma hora antes eu te lembro." },
 ];
 
 const agenda = [
@@ -88,13 +88,13 @@ export function WhatsAppDemo() {
       <div className="wrap">
         <div className="sec-top">
           <h2 id="titulo-demo">Do &ldquo;oi&rdquo; ao horário marcado</h2>
-          <p>O cliente escreve do jeito dele. A IA resolve e a sua agenda se preenche sozinha.</p>
+          <p>O cliente pede, a sua agenda se preenche.</p>
         </div>
 
         <div className="g12 demo">
           <div className="glass acc demo-chat" ref={chat}>
             <div className="demo-head">
-              <p>Conversa no WhatsApp</p>
+              <p>Conversa</p>
               <button type="button" className="demo-btn" onClick={running ? finish : play}>
                 {running ? <SkipForward size={16} aria-hidden="true" /> : <RotateCcw size={16} aria-hidden="true" />}
                 {running ? "Mostrar tudo" : "Ver de novo"}
@@ -139,23 +139,13 @@ export function WhatsAppDemo() {
                   return (
                     <li key={a.time} className={filled ? "new" : a.busy ? "busy" : undefined}>
                       <b>{a.time}</b>
-                      <span>{filled ? "Corte, pelo WhatsApp" : a.busy ? "Ocupado" : "Livre"}</span>
+                      <span>{filled ? "Corte marcado" : a.busy ? "Ocupado" : "Livre"}</span>
                     </li>
                   );
                 })}
               </ul>
             </div>
-            <p className="glass demo-notice">
-              <Bell size={18} aria-hidden="true" />
-              {step >= END ? (
-                <span>
-                  Aviso pra você: <b>horário novo, sexta às 15:30</b>
-                </span>
-              ) : (
-                <span>Nenhum aviso novo</span>
-              )}
-            </p>
-            <p className="demo-note">Simulação, pra mostrar como funciona.</p>
+            <p className="demo-note">Simulação.</p>
           </div>
         </div>
       </div>

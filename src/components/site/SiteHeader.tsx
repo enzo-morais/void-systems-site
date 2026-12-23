@@ -22,11 +22,20 @@ export function SiteHeader() {
   const bar = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const isStaff = (session?.user as { isStaff?: boolean } | undefined)?.isStaff === true;
   const account = session ? { href: "/perfil", label: "Perfil" } : { href: "/login", label: "Entrar" };
 
   useEffect(() => (bar.current ? installLens(bar.current) : undefined), []);
+
+  // no topo a barra é solta e larga; ao rolar vira a peça de vidro flutuante
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -43,7 +52,7 @@ export function SiteHeader() {
   const current = (href: string) => (pathname === href ? "page" : undefined);
 
   return (
-    <header className="top">
+    <header className={scrolled ? "top scrolled" : "top"}>
       {/* lente da barra: o mapa de deslocamento é gerado em lens.ts, no tamanho dela */}
       <svg width="0" height="0" className="lens" aria-hidden="true" focusable="false">
         <filter id="lens" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB" x="0" y="0" width="100" height="60">
