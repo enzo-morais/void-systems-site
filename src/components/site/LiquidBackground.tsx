@@ -88,7 +88,7 @@ export function PauseButton() {
   const isPaused = useSyncExternalStore(subscribe, readPaused, () => false);
   const Icon = isPaused ? Play : Pause;
   return (
-    <button type="button" className="pause glass" onClick={togglePaused}>
+    <button type="button" className="pause glass" data-paused={isPaused || undefined} onClick={togglePaused}>
       <Icon size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />
       {isPaused ? "Animar fundo" : "Pausar fundo"}
     </button>

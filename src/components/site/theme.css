@@ -1,6 +1,10 @@
 /* Tema Liquid Glass (regras em docs/TEMA_LIQUID_GLASS.md). Tudo dentro de .lg, para não vazar para o painel da equipe e o login. */
 
 @property --spec { syntax: "<number>"; inherits: false; initial-value: 0.55; }
+/* botão líquido: ângulo do fio de luz e posição das manchas */
+@property --ba { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --b1 { syntax: "<percentage>"; inherits: false; initial-value: 12%; }
+@property --b2 { syntax: "<percentage>"; inherits: false; initial-value: 82%; }
 
 /* sem cor de fundo no html: com ela, o fundo do body cobriria o canvas (z-index -1) */
 html:has(.lg) { scroll-padding-top: 104px; }
@@ -10,7 +14,6 @@ body:has(.lg) { background: #0a0a0a; overflow-x: clip; }
   color-scheme: dark;
   /* 60 preto (fundo), 30 branco (textos), 10 cor de destaque. Troque só aqui: botões, destaques e o líquido usam esta cor (em #rrggbb) */
   --accent: #0e2a57;
-  --accent-hi: color-mix(in srgb, var(--accent) 84%, #fff);
   --ink: #f4f4f4;
   --soft: #a8a8a8;
   --line: rgba(255, 255, 255, 0.1);
@@ -84,8 +87,29 @@ body:has(.lg) { background: #0a0a0a; overflow-x: clip; }
 .lg .btn.big { min-height: 56px; padding: 0 28px; font-size: 17px; }
 @media (hover: hover) { .lg .btn:hover { transform: translateY(-1px) scale(1.02); } }
 .lg .btn:active { transform: scale(0.96); transition-duration: 0.15s; }
-.lg .btn.p { background: var(--accent); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 24px -10px rgba(0, 0, 0, 0.6); }
-.lg .btn.p:hover { background: var(--accent-hi); }
+/* botão principal: líquido na cor de destaque se movendo por dentro e um fio de luz correndo pela borda */
+.lg .btn.p {
+  color: #fff;
+  background:
+    radial-gradient(56px 34px at var(--b1) 10%, color-mix(in srgb, var(--accent) 45%, #3f7fe0), transparent),
+    radial-gradient(64px 38px at var(--b2) 100%, rgba(0, 0, 0, 0.6), transparent),
+    var(--accent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 10px 26px -10px color-mix(in srgb, var(--accent) 80%, transparent);
+  animation: lg-flow 7s ease-in-out infinite alternate;
+}
+.lg .btn.p::before {
+  content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--ba), transparent 0 58%, rgba(255, 255, 255, 0.25) 72%, #fff 84%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: lg-spin 5s linear infinite;
+}
+@media (hover: hover) {
+  .lg .btn.p:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 12px 32px -8px color-mix(in srgb, var(--accent) 70%, #fff); }
+}
+.lg:has(.pause[data-paused]) .btn.p, .lg:has(.pause[data-paused]) .btn.p::before { animation-play-state: paused; }
+@keyframes lg-flow { to { --b1: 88%; --b2: 14%; } }
+@keyframes lg-spin { to { --ba: 360deg; } }
 .lg .btn.s { background: rgba(255, 255, 255, 0.05); color: var(--ink); border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.14); }
 .lg .btn.s:hover { background: rgba(255, 255, 255, 0.12); }
 .lg .btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
