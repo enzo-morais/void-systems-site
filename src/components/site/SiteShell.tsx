@@ -1,5 +1,4 @@
-import { SmoothScroll } from "@/components/void/SmoothScroll";
-import { LiquidBackground, PauseButton } from "./LiquidBackground";
+import { LiquidBackground } from "./LiquidBackground";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import "./theme.css";
@@ -12,7 +11,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <a className="skip" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <SmoothScroll />
       <LiquidBackground />
       <div className="fade" aria-hidden="true" />
       <SiteHeader />
@@ -20,7 +18,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <SiteFooter />
-      <PauseButton />
     </div>
   );
 }

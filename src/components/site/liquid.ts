@@ -60,14 +60,11 @@ void main(){
  gl_FragColor=vec4(clamp(col,0.,1.),1.);
 }`;
 
-interface LiquidOptions {
-  isPaused: () => boolean;
-  /** Sem WebGL (ou contexto perdido): os cartões viram vidro escuro sólido. */
-  onUnsupported: () => void;
-}
-
-/** Inicia o fundo no canvas e devolve a função que desliga tudo. */
-export function startLiquid(canvas: HTMLCanvasElement, { isPaused, onUnsupported }: LiquidOptions): () => void {
+/**
+ * Inicia o fundo no canvas e devolve a função que desliga tudo. Com prefers-reduced-motion o fundo fica parado.
+ * onUnsupported: sem WebGL (ou contexto perdido), os cartões viram vidro escuro sólido.
+ */
+export function startLiquid(canvas: HTMLCanvasElement, onUnsupported: () => void): () => void {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const gl = canvas.getContext("webgl", { antialias: false, powerPreference: "low-power" });
   if (!gl) {
@@ -109,7 +106,7 @@ export function startLiquid(canvas: HTMLCanvasElement, { isPaused, onUnsupported
   let dirty = true;
   let radii = new WeakMap<Element, number>();
   const resize = () => {
-    scale = Math.min(window.devicePixelRatio || 1, 1.25) * (window.innerWidth < 700 ? 0.55 : 0.8);
+    scale = Math.min(window.devicePixelRatio || 1, 1.25) * (window.innerWidth < 700 ? 0.45 : 0.55); // a imagem é difusa: resolução menor não aparece e pesa bem menos
     canvas.width = Math.round(width() * scale);
     canvas.height = Math.round(height() * scale);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -146,7 +143,7 @@ export function startLiquid(canvas: HTMLCanvasElement, { isPaused, onUnsupported
   let last = performance.now();
   let lastY = window.scrollY, softY = window.scrollY;
   let signature = "";
-  let wasPaused = isPaused();
+  let wasPaused = reduced.matches;
 
   window.addEventListener(
     "pointermove",
@@ -176,9 +173,11 @@ export function startLiquid(canvas: HTMLCanvasElement, { isPaused, onUnsupported
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
     if (gl.isContextLost()) return;
+    // parado, 30 quadros por segundo bastam; rolando, acompanha a tela para o vidro não atrasar
+    if (window.scrollY === lastY && now - last < 30) return;
     const dt = Math.min(now - last, 100);
     last = now;
-    const paused = isPaused();
+    const paused = reduced.matches;
     if (paused !== wasPaused) {
       wasPaused = paused;
       dirty = true;
@@ -186,7 +185,7 @@ export function startLiquid(canvas: HTMLCanvasElement, { isPaused, onUnsupported
     const y = window.scrollY;
     const dy = y - lastY;
     lastY = y;
-    const moving = !paused && !reduced.matches;
+    const moving = !paused;
     const target = moving ? Math.min((Math.abs(dy) / Math.max(dt, 1)) * 0.18, 1) : 0;
     velocity += (target - velocity) * (1 - Math.pow(1 - (target > velocity ? 0.05 : 0.025), dt / 16.7));
     if (moving) softY += (y - softY) * (1 - Math.pow(0.92, dt / 16.7));

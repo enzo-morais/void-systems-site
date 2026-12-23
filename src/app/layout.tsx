@@ -10,7 +10,7 @@ import { SITE_URL } from "@/config/store";
 import { pages, themeColor } from "@/config/seo";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], preload: false });
 // Fontes do painel e do login (Fontshare), servidas do próprio projeto. O site usa a fonte do sistema com Inter de reserva,
 // por isso estas não são pré-carregadas.
 const clash = localFont({

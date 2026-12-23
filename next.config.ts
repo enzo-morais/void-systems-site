@@ -41,6 +41,7 @@ const nextConfig: NextConfig = {
     return [{ source: "/produtos", destination: "/bots", permanent: true }];
   },
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
