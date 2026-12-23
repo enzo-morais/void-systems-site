@@ -21,7 +21,9 @@ export function Exemplos({ so }: { so?: ExemploId }) {
                     <h3>{e.nome}</h3>
                     <span className="demos-k">{e.tipo}</span>
                   </div>
-                  <ArrowUpRight size={22} aria-hidden="true" />
+                  <span className="btn p big">
+                    Abrir o site <ArrowUpRight size={20} aria-hidden="true" />
+                  </span>
                 </div>
               </a>
               <p>{e.texto}</p>

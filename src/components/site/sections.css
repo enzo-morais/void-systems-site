@@ -148,12 +148,14 @@
 .lg .demos-t { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; }
 .lg .demos h3 { font-size: clamp(22px, 2vw, 30px); }
 .lg .demos-k { display: block; margin-top: 4px; color: #b8b8b8; }
-.lg .demos-t svg { flex-shrink: 0; transition: transform 0.4s var(--spring); }
+.lg .demos-t .btn { flex-shrink: 0; }
+.lg .demos-t svg { transition: transform 0.4s var(--spring); }
 @media (hover: hover) {
   .lg .demos a:hover img { border-color: rgba(255, 255, 255, 0.55); }
+  .lg .demos a:hover .btn { background: color-mix(in srgb, var(--accent) 86%, #fff); }
   .lg .demos a:hover svg { transform: translate(3px, -3px); }
 }
-.lg .demos p { max-width: 44ch; margin-top: 8px; font-size: 17px; line-height: 1.5; color: #c6c6c6; }
+.lg .demos p { max-width: 44ch; margin-top: 12px; font-size: 17px; line-height: 1.5; color: #c6c6c6; }
 .lg .wrap > .case-note { margin-top: 32px; font-size: 14px; color: #b8b8b8; }
 
 /* ---- passos ---- */
