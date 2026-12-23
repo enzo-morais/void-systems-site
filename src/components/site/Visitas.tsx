@@ -1,24 +1,60 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { pageview } from "@vercel/analytics";
 import { Analytics } from "@vercel/analytics/next";
+import { CASE_URL } from "@/config/contato";
+import type { EventoNavegador } from "@/config/medicao";
+
+const ATIVO = process.env.NODE_ENV === "production";
+
+/** Manda o evento para /api/evento sem atrasar a página nem o clique. Se falhar, o visitante não percebe. */
+function registrar(evento: EventoNavegador) {
+  const corpo = JSON.stringify(evento);
+  if (navigator.sendBeacon?.("/api/evento", new Blob([corpo], { type: "application/json" }))) return;
+  fetch("/api/evento", { method: "POST", headers: { "Content-Type": "application/json" }, body: corpo, keepalive: true }).catch(() => {});
+}
 
 /**
- * Contagem de visitas sem cookies (Vercel Web Analytics; precisa ser ligada no painel da Vercel).
- * Eventos próprios só existem no plano pago, então cada clique no WhatsApp conta como uma visita a
- * /clique-no-whatsapp/<página>. Assim aparece na lista de páginas em qualquer plano.
+ * Medição do site, sem cookies: visitas e cliques vão para o dashboard da equipe (docs/API_DASHBOARD.md) e para o
+ * Vercel Web Analytics, que precisa ser ligado no painel da Vercel. Lá, eventos próprios só existem no plano pago,
+ * então o clique no WhatsApp conta como uma visita a /clique-no-whatsapp/<página>.
  */
 export function Visitas() {
+  const pathname = usePathname();
+  const anterior = useRef<string | null>(null);
+
   useEffect(() => {
-    if (process.env.NODE_ENV !== "production") return;
+    if (!ATIVO || anterior.current === pathname) return;
+    const primeira = anterior.current === null;
+    anterior.current = pathname;
+    const q = new URLSearchParams(primeira ? location.search : "");
+    registrar({
+      tipo: "visita",
+      pagina: pathname,
+      origem: primeira ? document.referrer || undefined : undefined,
+      campanha: { fonte: q.get("utm_source") ?? undefined, meio: q.get("utm_medium") ?? undefined, nome: q.get("utm_campaign") ?? undefined },
+    });
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!ATIVO) return;
     const onClick = (e: MouseEvent) => {
-      if (!(e.target as Element | null)?.closest?.('a[href^="https://wa.me/"]')) return;
-      const path = `/clique-no-whatsapp${location.pathname === "/" ? "/inicio" : location.pathname}`;
-      pageview({ route: path, path });
+      const link = (e.target as Element | null)?.closest?.("a");
+      if (!link) return;
+      const pagina = location.pathname;
+      if (link.href.startsWith("https://wa.me/")) {
+        registrar({ tipo: "clique_whatsapp", pagina, mensagem: new URL(link.href).searchParams.get("text") ?? undefined });
+        const path = `/clique-no-whatsapp${pagina === "/" ? "/inicio" : pagina}`;
+        pageview({ route: path, path });
+      } else if (link.href.startsWith(CASE_URL)) {
+        registrar({ tipo: "clique_exemplo", pagina });
+      }
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
+
   return <Analytics />;
 }
