@@ -1,38 +1,32 @@
-import { linkWhatsApp, WHATSAPP_EXIBICAO } from "@/config/contato";
-import { DISCORD_INVITE_URL } from "@/config/store";
+"use client";
 
-interface CtaProps {
-  title?: string;
-  text?: string;
-  button?: string;
-  message?: string;
-}
+import { useState } from "react";
+import { ArrowUp } from "lucide-react";
+import { linkWhatsApp, PEDIDOS } from "@/config/contato";
 
-/** Chamada final para o WhatsApp, no fim de todas as páginas. */
-export function Cta({
-  title = "Vamos conversar?",
-  text = "Conta o que você precisa e receba um orçamento, sem compromisso.",
-  button = "Chamar no WhatsApp",
-  message,
-}: CtaProps) {
+/** Chamada final: a pessoa escolhe o que precisa e a mensagem já sai pronta para o WhatsApp. */
+export function Cta({ title = "O que você precisa?", inicial = 0 }: { title?: string; inicial?: number }) {
+  const [escolha, setEscolha] = useState(inicial);
+  const { mensagem } = PEDIDOS[escolha];
   return (
     <section className="sec cta" aria-labelledby="titulo-cta">
       <div className="wrap">
         <h2 id="titulo-cta">{title}</h2>
-        <div className="cta-row">
-          <p>{text}</p>
-          <div>
-            <a href={linkWhatsApp(message)} target="_blank" rel="noopener noreferrer" className="btn p">
-              {button}
-            </a>
-            <p className="cta-alt">
-              {WHATSAPP_EXIBICAO}, ou pelo{" "}
-              <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer" className="lk">
-                Discord
-              </a>
-            </p>
-          </div>
+        <div className="cta-opts" role="group" aria-label="Escolha o assunto da mensagem">
+          {PEDIDOS.map((p, i) => (
+            <button key={p.nome} type="button" aria-pressed={i === escolha} onClick={() => setEscolha(i)}>
+              {p.nome}
+            </button>
+          ))}
         </div>
+        <a href={linkWhatsApp(mensagem)} target="_blank" rel="noopener noreferrer" className="glass cta-send">
+          <span className="cta-msg">{mensagem}</span>
+          <span className="cta-go">
+            <span className="only-wide">Enviar no WhatsApp</span>
+            <span className="only-narrow">Enviar</span>
+            <ArrowUp size={18} aria-hidden="true" />
+          </span>
+        </a>
       </div>
     </section>
   );

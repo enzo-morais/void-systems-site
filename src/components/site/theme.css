@@ -1,4 +1,4 @@
-/* Tema Liquid Glass (regras em docs/TEMA_LIQUID_GLASS.md). Tudo dentro de .lg, para não vazar para o painel da equipe e o login. */
+/* Tema Liquid Glass (regras em docs/TEMA_LIQUID_GLASS.md). Tudo dentro de .lg. */
 
 @property --spec { syntax: "<number>"; inherits: false; initial-value: 0.55; }
 
@@ -109,11 +109,11 @@ body:has(.lg) { background: #0a0a0a; overflow-x: clip; }
 .lg .bar .logo { display: inline-flex; gap: 0.3em; align-items: center; min-height: 44px; justify-self: start; border-radius: 12px; }
 .lg .bar-nav, .lg .bar-right { display: flex; align-items: center; gap: 2px; }
 .lg .bar-right { justify-self: end; }
-.lg .bar-nav a, .lg .bar-link {
+.lg .bar-nav a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 9999px;
   font-size: 15px; color: #c6c6c6; white-space: nowrap; transition: background 0.4s var(--spring), color 0.3s;
 }
-.lg .bar-nav a:hover, .lg .bar-link:hover, .lg .bar [aria-current="page"] { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+.lg .bar-nav a:hover, .lg .bar [aria-current="page"] { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
 .lg .bar .btn { min-height: 44px; margin-left: 6px; }
 .lg .menu-btn { display: none; place-items: center; width: 44px; height: 44px; margin-left: 6px; border-radius: 9999px; background: rgba(255, 255, 255, 0.1); cursor: pointer; }
 .lg .only-narrow { display: none; }
@@ -128,7 +128,7 @@ body:has(.lg) { background: #0a0a0a; overflow-x: clip; }
 @keyframes lg-mat { from { opacity: 0; transform: scale(0.97) translateY(-6px); } }
 @media (max-width: 1080px) {
   .lg .bar { grid-template-columns: 1fr auto; }
-  .lg .bar-nav, .lg .bar-link { display: none; }
+  .lg .bar-nav { display: none; }
   .lg .menu-btn { display: grid; }
 }
 @media (min-width: 1081px) { .lg .drop { display: none; } }
@@ -142,20 +142,15 @@ body:has(.lg) { background: #0a0a0a; overflow-x: clip; }
 .lg .skip:focus { top: 16px; outline-color: #0a0a0a; outline-offset: -6px; }
 
 /* ---- rodapé ---- */
-.lg .foot { padding: clamp(80px, 8vw, 128px) 0 32px; font-size: 15px; color: var(--soft); }
-.lg .foot .wrap > * { border-top: 1px solid var(--line); }
-.lg .foot-grid { display: grid; grid-template-columns: 6fr 2fr 2fr 2fr; gap: 40px 20px; padding: 40px 0 56px; }
-.lg .foot .logo { color: var(--ink); font-size: 24px; letter-spacing: -0.03em; }
-.lg .foot-about { max-width: 32ch; margin-top: 8px; }
-.lg .foot ul { margin-top: 6px; }
-.lg .foot li a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
-.lg .foot li a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.lg .foot-end { padding-top: 24px; font-size: 14px; }
-@media (max-width: 1000px) { .lg .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .lg .foot-grid > :first-child, .lg .foot-grid > :last-child { grid-column: 1 / -1; } }
+.lg .foot { padding: clamp(80px, 8vw, 128px) 0 28px; font-size: 15px; color: var(--soft); }
+.lg .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-top: 20px; border-top: 1px solid var(--line); }
+.lg .foot .logo { color: var(--ink); }
+.lg .foot nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.lg .foot nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
+.lg .foot nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lg .foot-end { margin-top: 4px; font-size: 14px; }
 
-/* ---- blocos usados pelo perfil, bots e demais páginas ---- */
-.lg .font-display { font-weight: 500; letter-spacing: -0.03em; }
+/* ---- blocos das páginas ---- */
 .lg .page { padding-top: clamp(40px, 8vh, 88px); }
 .lg .sec { padding-top: clamp(80px, 8vw, 128px); }
 .lg .panel {

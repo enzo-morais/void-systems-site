@@ -1,5 +1,4 @@
 // CONTATO PRINCIPAL: WhatsApp. Troque o número aqui e o site todo acompanha.
-// O Discord (contato secundário) fica em src/config/store.ts.
 
 /** Só dígitos: 55 (Brasil) + DDD + número. */
 export const WHATSAPP_CONTATO = "5543920036280";
@@ -15,6 +14,14 @@ export const MENSAGENS = {
   orcamento: "Oi! Vi o site da VØID e quero um orçamento.",
   duvida: "Oi! Vi o site da VØID e tenho uma dúvida.",
 } as const;
+
+/** Opções da chamada final: cada uma já escreve a mensagem. */
+export const PEDIDOS = [
+  { nome: "Um site", mensagem: "Oi! Quero um site pro meu negócio." },
+  { nome: "Uma automação", mensagem: "Oi! Quero automatizar o meu WhatsApp." },
+  { nome: "Um sistema", mensagem: "Oi! Preciso de um sistema sob medida." },
+  { nome: "Tirar uma dúvida", mensagem: "Oi! Tenho uma dúvida, pode me ajudar?" },
+];
 
 /** Link que abre a conversa no WhatsApp com a mensagem pronta. */
 export function linkWhatsApp(mensagem: string = MENSAGENS.orcamento): string {

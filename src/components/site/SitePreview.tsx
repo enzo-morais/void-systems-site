@@ -1,40 +1,166 @@
 "use client";
 
-import { useState } from "react";
-import { Building2, CupSoda, Footprints, House, Pizza, Sandwich, Scissors, Shirt, ShoppingBag, Sparkles, Trees, User, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { BedDouble, Building2, Car, CupSoda, Footprints, Gem, House, Pizza, Plus, Sandwich, Search, Shirt, ShoppingBag } from "lucide-react";
 
-const kinds: { nome: string; titulo: string; botao: string; itens: { nome: string; icon: LucideIcon }[] }[] = [
-  { nome: "Lanchonete", titulo: "Bateu a fome? Pede aqui.", botao: "Ver cardápio", itens: [{ nome: "Lanches", icon: Sandwich }, { nome: "Pizzas", icon: Pizza }, { nome: "Bebidas", icon: CupSoda }] },
-  { nome: "Loja", titulo: "A coleção nova chegou.", botao: "Ver catálogo", itens: [{ nome: "Camisetas", icon: Shirt }, { nome: "Calçados", icon: Footprints }, { nome: "Acessórios", icon: ShoppingBag }] },
-  { nome: "Imobiliária", titulo: "Ache o seu próximo lar.", botao: "Ver imóveis", itens: [{ nome: "Casas", icon: House }, { nome: "Apartamentos", icon: Building2 }, { nome: "Terrenos", icon: Trees }] },
-  { nome: "Barbearia", titulo: "Seu corte, na sua hora.", botao: "Agendar", itens: [{ nome: "Corte", icon: Scissors }, { nome: "Barba", icon: User }, { nome: "Combo", icon: Sparkles }] },
-];
+/** Tempo (ms) que cada exemplo fica na tela antes de passar para o próximo. */
+const TROCA = 4500;
 
-/** Miniatura de site que muda conforme o tipo de negócio escolhido. */
-export function SitePreview() {
-  const [active, setActive] = useState(0);
-  const k = kinds[active];
+function Lanchonete() {
+  const itens = [
+    { nome: "Lanches", icon: Sandwich },
+    { nome: "Pizzas", icon: Pizza },
+    { nome: "Bebidas", icon: CupSoda },
+  ];
   return (
     <>
+      <p className="pv-title">Bateu a fome?</p>
+      <ul className="pv-menu">
+        {itens.map(({ nome, icon: Icon }) => (
+          <li key={nome}>
+            <Icon size={22} strokeWidth={1.6} />
+            {nome}
+            <Plus size={18} />
+          </li>
+        ))}
+      </ul>
+      <span className="pv-btn">Fazer pedido</span>
+    </>
+  );
+}
+
+function Loja() {
+  return (
+    <>
+      <div className="pv-bar">
+        <b>Nova coleção</b>
+        <ShoppingBag size={20} strokeWidth={1.6} />
+      </div>
+      <ul className="pv-shop">
+        <li>
+          <Shirt size={72} strokeWidth={1} />
+          Camisetas
+        </li>
+        <li>
+          <Footprints size={34} strokeWidth={1.3} />
+          Calçados
+        </li>
+        <li>
+          <Gem size={34} strokeWidth={1.3} />
+          Acessórios
+        </li>
+      </ul>
+    </>
+  );
+}
+
+function Imobiliaria() {
+  return (
+    <>
+      <p className="pv-title">Ache o seu lar.</p>
+      <div className="pv-search">
+        <Search size={18} />
+        Bairro ou cidade
+        <span>Buscar</span>
+      </div>
+      <ul className="pv-homes">
+        <li>
+          <House size={40} strokeWidth={1.1} />
+          <b>Casa</b>
+          <small>
+            <BedDouble size={15} /> 3 <Car size={15} /> 2
+          </small>
+        </li>
+        <li>
+          <Building2 size={40} strokeWidth={1.1} />
+          <b>Apartamento</b>
+          <small>
+            <BedDouble size={15} /> 2 <Car size={15} /> 1
+          </small>
+        </li>
+      </ul>
+    </>
+  );
+}
+
+function Barbearia() {
+  return (
+    <>
+      <p className="pv-title">Seu corte, na sua hora.</p>
+      <ul className="pv-days">
+        {["Ter", "Qua", "Qui", "Sex", "Sáb"].map((d) => (
+          <li key={d} className={d === "Qui" ? "on" : undefined}>
+            {d}
+          </li>
+        ))}
+      </ul>
+      <ul className="pv-hours">
+        {["9:00", "10:30", "13:00", "14:30", "16:00", "17:30"].map((h) => (
+          <li key={h} className={h === "14:30" ? "on" : undefined}>
+            {h}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+const exemplos = [
+  { nome: "Lanchonete", classe: "pv-food", Site: Lanchonete },
+  { nome: "Loja", classe: "pv-store", Site: Loja },
+  { nome: "Imobiliária", classe: "pv-estate", Site: Imobiliaria },
+  { nome: "Barbearia", classe: "pv-barber", Site: Barbearia },
+];
+
+/**
+ * Miniaturas de site, uma com layout próprio para cada negócio. Trocam sozinhas enquanto estão na tela;
+ * param com o mouse ou o foco em cima, quando a pessoa escolhe uma aba e com movimento reduzido.
+ */
+export function SitePreview() {
+  const root = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const [held, setHeld] = useState(false);
+  const [chosen, setChosen] = useState(false);
+
+  useEffect(() => {
+    if (!root.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.4 });
+    io.observe(root.current);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible || held || chosen) return;
+    const t = window.setTimeout(() => setActive((active + 1) % exemplos.length), TROCA);
+    return () => window.clearTimeout(t);
+  }, [active, visible, held, chosen]);
+
+  return (
+    <div ref={root} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
       <div className="pv-tabs" role="group" aria-label="Ver exemplo de site para">
-        {kinds.map((o, i) => (
-          <button key={o.nome} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>
-            {o.nome}
+        {exemplos.map((e, i) => (
+          <button
+            key={e.nome}
+            type="button"
+            aria-pressed={i === active}
+            onClick={() => {
+              setActive(i);
+              setChosen(true);
+            }}
+          >
+            {e.nome}
           </button>
         ))}
       </div>
-      <div className="pv" key={k.nome}>
-        <p className="pv-title">{k.titulo}</p>
-        <span className="pv-btn">{k.botao}</span>
-        <ul>
-          {k.itens.map(({ nome, icon: Icon }) => (
-            <li key={nome}>
-              <Icon size={26} strokeWidth={1.5} aria-hidden="true" />
-              {nome}
-            </li>
-          ))}
-        </ul>
+      {/* todos ocupam a mesma célula: a altura não muda na troca */}
+      <div className="pvs">
+        {exemplos.map(({ nome, classe, Site }, i) => (
+          <div key={nome} className={`pv ${classe}${i === active ? " on" : ""}`} role="img" aria-label={`Exemplo de site para ${nome.toLowerCase()}`}>
+            <Site />
+          </div>
+        ))}
       </div>
-    </>
+    </div>
   );
 }
