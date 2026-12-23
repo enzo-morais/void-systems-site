@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { Visitas } from "@/components/site/Visitas";
 import { SITE_URL } from "@/config/store";
 import { pages, themeColor } from "@/config/seo";
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" suppressHydrationWarning className={inter.variable}>
       <body suppressHydrationWarning className="min-h-screen antialiased">
         {children}
+        <Visitas />
       </body>
     </html>
   );

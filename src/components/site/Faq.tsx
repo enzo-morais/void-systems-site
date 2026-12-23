@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import { duvidas } from "@/config/site";
 
 /** Lista de dúvidas em <details>: abre com teclado e funciona sem JavaScript. */
-export function FaqList({ items = duvidas }: { items?: typeof duvidas }) {
+export function FaqList({ items = duvidas }: { items?: { q: string; a: string }[] }) {
   return (
     <div className="glass acc faq">
       {items.map((d) => (

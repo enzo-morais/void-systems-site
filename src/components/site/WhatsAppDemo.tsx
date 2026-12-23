@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Shuffle } from "lucide-react";
+import { RotateCcw, Shuffle } from "lucide-react";
 import { cenarios } from "@/config/demo";
 
 /** Passo em que cada fala aparece (nas do atendimento, o passo anterior mostra "digitando"). */
@@ -20,9 +20,12 @@ const outro = (atual: number) => (atual + 1 + Math.floor(Math.random() * (cenari
  * O negócio é sorteado e troca sozinho enquanto a seção está na tela; com o mouse ou o foco em cima, a conversa termina e fica parada.
  * O HTML já sai completo: sem JavaScript ou com movimento reduzido, nada fica escondido.
  */
-export function WhatsAppDemo() {
+export function WhatsAppDemo({ negocio, titulo }: { negocio?: string; titulo?: string }) {
+  // com um negócio definido (páginas por tipo de negócio), a conversa é sempre a dele e toca uma vez
+  const fixo = cenarios.findIndex((x) => x.negocio === negocio);
+  const unico = fixo >= 0;
   const root = useRef<HTMLDivElement>(null);
-  const [{ cena, step }, setState] = useState({ cena: 0, step: END });
+  const [{ cena, step }, setState] = useState({ cena: Math.max(fixo, 0), step: END });
   const [visible, setVisible] = useState(false);
   const [held, setHeld] = useState(false);
 
@@ -33,22 +36,22 @@ export function WhatsAppDemo() {
       ([e]) => {
         setVisible(e.isIntersecting);
         // a cada vez que a seção entra na tela, começa outro negócio
-        if (e.isIntersecting) setState((s) => ({ cena: outro(s.cena), step: 0 }));
+        if (e.isIntersecting) setState((s) => ({ cena: unico ? s.cena : outro(s.cena), step: 0 }));
       },
       { threshold: 0.3 },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [unico]);
 
   useEffect(() => {
-    if (!visible || (held && step >= END)) return;
+    if (!visible || ((held || unico) && step >= END)) return;
     const t = window.setTimeout(
       () => setState((s) => (s.step >= END ? { cena: outro(s.cena), step: 0 } : { ...s, step: s.step + 1 })),
       step >= END ? PAUSA : DELAYS[step],
     );
     return () => window.clearTimeout(t);
-  }, [cena, step, visible, held]);
+  }, [cena, step, visible, held, unico]);
 
   const c = cenarios[cena];
   const pronto = step >= END;
@@ -57,7 +60,7 @@ export function WhatsAppDemo() {
     <section className="sec" aria-labelledby="titulo-demo">
       <div className="wrap">
         <div className="sec-top">
-          <h2 id="titulo-demo">Do &ldquo;oi&rdquo; ao &ldquo;tudo certo&rdquo;</h2>
+          <h2 id="titulo-demo">{titulo ?? "Do “oi” ao “tudo certo”"}</h2>
           <p>O cliente escreve, você recebe resolvido.</p>
         </div>
 
@@ -65,9 +68,9 @@ export function WhatsAppDemo() {
           <div className="glass acc demo-chat">
             <div className="demo-head">
               <p>{c.negocio}</p>
-              <button type="button" className="demo-btn" onClick={() => setState({ cena: outro(cena), step: visible ? 0 : END })}>
-                <Shuffle size={16} aria-hidden="true" />
-                Outro negócio
+              <button type="button" className="demo-btn" onClick={() => setState({ cena: unico ? cena : outro(cena), step: visible ? 0 : END })}>
+                {unico ? <RotateCcw size={16} aria-hidden="true" /> : <Shuffle size={16} aria-hidden="true" />}
+                {unico ? "Ver de novo" : "Outro negócio"}
               </button>
             </div>
             <ol className="msgs" key={cena}>

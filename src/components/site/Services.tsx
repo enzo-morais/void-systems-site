@@ -1,4 +1,5 @@
 import { Bell, CalendarDays, Check, CircleHelp, Plug, ShoppingBag, UserRound, UtensilsCrossed } from "lucide-react";
+import Link from "next/link";
 import { SitePreview } from "./SitePreview";
 
 const respostas = [
@@ -52,6 +53,11 @@ export function Services() {
               <h3>Sites</h3>
               <p>Pra apresentar, vender ou receber pedidos, com a cara da sua marca.</p>
               <Checks items={["Design próprio, sem modelo pronto", "Feito primeiro pro celular"]} />
+              <p>
+                <Link href="/negocios" className="lk">
+                  Veja por tipo de negócio
+                </Link>
+              </p>
             </div>
             <div className="glass acc ft-show">
               <SitePreview />
@@ -63,6 +69,11 @@ export function Services() {
               <h3>Automações</h3>
               <p>O que você repete todo dia no WhatsApp passa a andar sozinho.</p>
               <Checks items={["Responde a qualquer hora", "Passa pra você quando precisar"]} />
+              <p>
+                <Link href="/automacao-de-whatsapp" className="lk">
+                  Como funciona a automação
+                </Link>
+              </p>
             </div>
             <div className="glass acc ft-show flow">
               <p className="flow-in">Chegou uma mensagem</p>

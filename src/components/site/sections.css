@@ -25,6 +25,10 @@
 .lg .ft:nth-child(even) .ft-show { grid-column: 1 / 8; }
 .lg .ft h3 { font-size: clamp(26px, 2.2vw, 34px); }
 .lg .ft-text > p { max-width: 36ch; margin-top: 10px; font-size: 17px; line-height: 1.5; color: #c6c6c6; }
+.lg .ft-text h2 { font-size: clamp(28px, 2.6vw, 42px); }
+.lg .ft-text > h2 + p { max-width: 46ch; }
+.lg .checks + p { margin-top: 14px; }
+.lg .checks + p a { display: inline-flex; align-items: center; min-height: 44px; }
 .lg .checks { display: grid; gap: 10px; margin-top: 22px; }
 .lg .checks li { display: flex; align-items: center; gap: 10px; }
 .lg .checks svg { flex-shrink: 0; }
@@ -232,6 +236,16 @@
 .lg .names li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.24); }
 .lg .names h2 { font-size: clamp(28px, 3vw, 48px); letter-spacing: -0.04em; }
 .lg .names p { font-size: 17px; color: #c6c6c6; }
+
+.lg .names a::after { content: ""; position: absolute; inset: 0; }
+.lg .names li:has(a) { position: relative; align-items: center; }
+.lg .names li:has(a) h2 { font-size: clamp(24px, 2.4vw, 38px); }
+.lg .names li:has(a):hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+
+.lg .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.lg .team li { padding: clamp(24px, 2.6vw, 40px); }
+.lg .team h3 { font-size: clamp(26px, 2.4vw, 38px); }
+.lg .team p { margin-top: 8px; color: var(--soft); }
 
 /* textos legais: aqui o texto fica sobre fundo escuro sólido, para leitura longa */
 .lg .legal { align-items: start; }

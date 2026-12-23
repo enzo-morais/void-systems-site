@@ -1,6 +1,6 @@
 // TEXTOS JURÍDICOS: o único arquivo para editar os Termos, a Política de Privacidade e a Política de Reembolso.
 //
-// Versão 3.0: o site virou só vitrine (sem conta, login ou painel). Versão 3.1: pagamento por Pix, cartão, boleto e outras formas.
+// Versão 3.0: o site virou só vitrine (sem conta, login ou painel). Versão 3.1: pagamento por Pix, cartão, boleto e outras formas. Versão 3.2: contagem de visitas sem cookies.
 //
 // ATENÇÃO: os textos abaixo são um MODELO e precisam de revisão de advogado antes de serem publicados.
 // Prazos e números dos textos (7 dias, 5 dias úteis...) ficam em POLICY, logo abaixo.
@@ -23,7 +23,7 @@ export const POLICY = {
   GUARDA_FISCAL_ANOS: 5,
 };
 
-export const LEGAL_VERSION = "3.1";
+export const LEGAL_VERSION = "3.2";
 export const LEGAL_UPDATED = "23/12/2026";
 
 /** Aviso do rodapé: sem vínculo com as plataformas. */
@@ -242,6 +242,7 @@ export const privacidade = (): LegalDoc => ({
           "Pagamento: é processado por uma empresa de pagamentos, que recebe os dados necessários para a cobrança. Nós recebemos a confirmação, o valor e a forma de pagamento, mas não o número completo nem o código de segurança do seu cartão.",
           "Registros de clientes antigos: até dezembro de 2026 este site teve área do cliente. Os dados de conta, cadastro, pedidos, comprovantes e candidaturas daquela época podem continuar guardados, em armazenamento privado, pelos prazos abaixo.",
           "Navegação: registros técnicos do provedor de hospedagem, como endereço IP e horário de acesso. Este site não tem cadastro, login nem formulário.",
+          "Contagem de visitas: páginas vistas, cliques para o WhatsApp, site de origem, país, tipo de aparelho e navegador. É anônima e não usa cookies: o visitante do dia é reconhecido por um código gerado a partir do acesso, descartado depois de 24 horas.",
           "Nos sites e no atendimento por WhatsApp que operamos para os nossos clientes: veja a seção \"Dados tratados para os nossos clientes\".",
         ]),
         P("Coletamos esses dados diretamente de você, na conversa e na contratação."),
@@ -253,6 +254,7 @@ export const privacidade = (): LegalDoc => ({
         UL([
           "Montar orçamentos, prestar o serviço contratado e dar suporte: execução de contrato (LGPD, art. 7º, V).",
           "Cobrança, comprovantes, controle de pedidos e obrigações fiscais e contábeis: execução de contrato e cumprimento de obrigação legal (art. 7º, V e II).",
+          "Saber quantas visitas o site recebe e quais páginas ajudam mais: legítimo interesse (art. 7º, IX).",
           "Segurança do site e prevenção a fraude e abuso: legítimo interesse (art. 7º, IX).",
           "Avisos essenciais sobre o serviço (cobrança, manutenção): execução de contrato (art. 7º, V).",
           "Defesa em processos e exercício regular de direitos: art. 7º, VI.",
@@ -269,7 +271,7 @@ export const privacidade = (): LegalDoc => ({
           "Multchats: envio e recebimento das mensagens de WhatsApp nos projetos dos clientes.",
           "OpenAI: interpretação das mensagens no atendimento com inteligência artificial.",
           "n8n: execução das automações.",
-          "Vercel: hospedagem do site.",
+          "Vercel: hospedagem do site e contagem anônima de visitas.",
           "Supabase: banco de dados (incluindo agendamentos) e armazenamento, incluindo os registros de clientes antigos.",
           "Empresa de pagamentos: processamento dos pagamentos e das devoluções.",
           "Serviços contábeis ou fiscais, quando necessário para cumprir obrigações legais.",
@@ -323,7 +325,7 @@ export const privacidade = (): LegalDoc => ({
     {
       title: "Cookies",
       blocks: [
-        P("Este site não usa cookies de análise, publicidade ou rastreamento, e por isso não mostramos banner de cookies."),
+        P("Este site não usa cookies de análise, publicidade ou rastreamento (a contagem de visitas funciona sem eles), e por isso não mostramos banner de cookies."),
         P("Se um dia usarmos cookies não essenciais, vamos pedir o seu consentimento antes, com opção de aceitar, recusar e gerenciar."),
       ],
     },

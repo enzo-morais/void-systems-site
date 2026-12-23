@@ -5,17 +5,42 @@
 //
 // Como editar:
 //  - Textos de cada página: `pages` (título e descrição). A home usa `pages.home`.
-//  - O preview é só texto (título e descrição): o site não usa imagem de compartilhamento.
+//  - A imagem do preview é public/compartilhar.jpg (1200x630), a mesma em todas as páginas.
+//  - As páginas por tipo de negócio têm o título e a descrição em src/config/negocios.ts.
 //  - Endereço do site: SITE_URL em src/config/store.ts (o canonical e as URLs absolutas saem dele).
 //  - Cor da barra do navegador no celular: `themeColor`.
 
 import type { Metadata } from "next";
+import { WHATSAPP_CONTATO } from "./contato";
+import { equipe } from "./site";
 import { SITE_URL } from "./store";
 
 export const SITE_NAME = "VØID Systems";
 
 /** Cor da barra do navegador no celular. */
 export const themeColor = "#0a0a0a";
+
+/** Imagem que aparece quando o link é compartilhado. */
+const IMAGEM = { url: "/compartilhar.jpg", width: 1200, height: 630, alt: "Seu negócio no ar. Sites, automações e sistemas, VØID Systems" };
+
+export const ORGANIZACAO_ID = `${SITE_URL}/#empresa`;
+
+/** Quem somos, para o Google (schema.org). "VOID Systems" entra porque muita gente digita sem o Ø. */
+export const organizacao = {
+  "@type": "Organization",
+  "@id": ORGANIZACAO_ID,
+  name: SITE_NAME,
+  alternateName: ["VOID Systems", "Void Systems"],
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon.png`,
+  image: `${SITE_URL}${IMAGEM.url}`,
+  description: "Criação de sites, automação de WhatsApp e sistemas sob medida para pequenos negócios.",
+  areaServed: { "@type": "Country", name: "Brasil" },
+  member: equipe.map((p) => ({ "@type": "Person", name: p.nome })),
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: `+${WHATSAPP_CONTATO}`, availableLanguage: "Portuguese" },
+};
+
+export const website = { "@type": "WebSite", name: SITE_NAME, alternateName: "VOID Systems", url: SITE_URL, inLanguage: "pt-BR", publisher: { "@id": ORGANIZACAO_ID } };
 
 export interface PageSeo {
   title: string;
@@ -25,8 +50,12 @@ export interface PageSeo {
 /** Título e descrição de cada página pública. A chave é o nome usado em pageMetadata("..."). */
 export const pages = {
   home: {
-    title: "VØID Systems: sites, automações e sistemas",
-    description: "Sites, automações de WhatsApp e sistemas feitos sob medida para o seu negócio. Peça um orçamento.",
+    title: "Criação de sites e automação de WhatsApp | VØID Systems",
+    description: "Sites, automação de WhatsApp e sistemas feitos sob medida para o seu negócio: agenda online, cardápio, catálogo e mais. Peça um orçamento sem compromisso.",
+  },
+  negocios: {
+    title: "Site para o seu tipo de negócio | VØID Systems",
+    description: "Sites para barbearia, pizzaria, loja, clínica, imobiliária e oficina, e automação de WhatsApp. Veja o que dá pra fazer no seu.",
   },
   "como-funciona": {
     title: "Como funciona | VØID Systems",
@@ -63,6 +92,7 @@ export type PageKey = keyof typeof pages;
 /** Caminho (canonical) de cada página. */
 const paths: Record<PageKey, string> = {
   home: "/",
+  negocios: "/negocios",
   "como-funciona": "/como-funciona",
   clientes: "/clientes",
   faq: "/faq",
@@ -72,7 +102,7 @@ const paths: Record<PageKey, string> = {
   reembolso: "/reembolso",
 };
 
-/** Metadados completos de uma página pública: título, descrição, canonical, Open Graph e Twitter card (só texto). */
+/** Metadados completos de uma página pública: título, descrição, canonical, Open Graph e Twitter card. */
 export function buildMetadata(seo: PageSeo, path: string): Metadata {
   const url = `${SITE_URL}${path === "/" ? "/" : path}`;
   return {
@@ -86,9 +116,11 @@ export function buildMetadata(seo: PageSeo, path: string): Metadata {
       siteName: SITE_NAME,
       type: "website",
       locale: "pt_BR",
+      images: [IMAGEM],
     },
     twitter: {
-      card: "summary", // sem imagem: o cartão grande ficaria vazio
+      card: "summary_large_image",
+      images: [IMAGEM.url],
       title: seo.title,
       description: seo.description,
     },

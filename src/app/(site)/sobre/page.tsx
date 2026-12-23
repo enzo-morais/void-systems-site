@@ -1,6 +1,7 @@
 import { Cta } from "@/components/site/Cta";
 import { PageHead } from "@/components/site/PageHead";
 import { pageMetadata } from "@/config/seo";
+import { equipe } from "@/config/site";
 
 export const metadata = pageMetadata("sobre");
 
@@ -42,6 +43,23 @@ export default function SobrePage() {
           ))}
         </div>
       </div>
+      <section className="sec" aria-labelledby="titulo-equipe">
+        <div className="wrap">
+          <div className="sec-top">
+            <h2 id="titulo-equipe">Quem faz</h2>
+            <p>Três pessoas. É com a gente que você fala, do começo ao fim.</p>
+          </div>
+          <ul className="team">
+            {equipe.map((p) => (
+              <li key={p.nome} className="glass acc">
+                <h3>{p.nome}</h3>
+                {p.funcao && <p>{p.funcao}</p>}
+                {p.texto && <p>{p.texto}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <Cta />
     </>
   );

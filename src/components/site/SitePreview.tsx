@@ -1,20 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BedDouble, Building2, Car, CupSoda, Footprints, Gem, House, Pizza, Plus, Sandwich, Search, Shirt, ShoppingBag } from "lucide-react";
+import { BedDouble, Building2, Car, Cookie, CupSoda, Droplets, Footprints, Gem, House, Pizza, Plus, Sandwich, Search, Shirt, ShoppingBag, Wrench, type LucideIcon } from "lucide-react";
 
 /** Tempo (ms) que cada exemplo fica na tela antes de passar para o próximo. */
 const TROCA = 4500;
 
-function Lanchonete() {
-  const itens = [
-    { nome: "Lanches", icon: Sandwich },
-    { nome: "Pizzas", icon: Pizza },
-    { nome: "Bebidas", icon: CupSoda },
-  ];
+type Item = { nome: string; icon: LucideIcon };
+
+function Lista({ titulo, itens, botao }: { titulo: string; itens: Item[]; botao: string }) {
   return (
     <>
-      <p className="pv-title">Bateu a fome?</p>
+      <p className="pv-title">{titulo}</p>
       <ul className="pv-menu">
         {itens.map(({ nome, icon: Icon }) => (
           <li key={nome}>
@@ -24,10 +21,14 @@ function Lanchonete() {
           </li>
         ))}
       </ul>
-      <span className="pv-btn">Fazer pedido</span>
+      <span className="pv-btn">{botao}</span>
     </>
   );
 }
+
+const Lanchonete = () => <Lista titulo="Bateu a fome?" botao="Fazer pedido" itens={[{ nome: "Lanches", icon: Sandwich }, { nome: "Pizzas", icon: Pizza }, { nome: "Bebidas", icon: CupSoda }]} />;
+const Pizzaria = () => <Lista titulo="Monte a sua pizza." botao="Fazer pedido" itens={[{ nome: "Tradicionais", icon: Pizza }, { nome: "Doces", icon: Cookie }, { nome: "Bebidas", icon: CupSoda }]} />;
+const Oficina = () => <Lista titulo="Seu carro em dia." botao="Pedir orçamento" itens={[{ nome: "Revisão", icon: Wrench }, { nome: "Troca de óleo", icon: Droplets }, { nome: "Lavagem", icon: Car }]} />;
 
 function Loja() {
   return (
@@ -85,10 +86,10 @@ function Imobiliaria() {
   );
 }
 
-function Barbearia() {
+function Agenda({ titulo }: { titulo: string }) {
   return (
     <>
-      <p className="pv-title">Seu corte, na sua hora.</p>
+      <p className="pv-title">{titulo}</p>
       <ul className="pv-days">
         {["Ter", "Qua", "Qui", "Sex", "Sáb"].map((d) => (
           <li key={d} className={d === "Qui" ? "on" : undefined}>
@@ -104,6 +105,29 @@ function Barbearia() {
         ))}
       </ul>
     </>
+  );
+}
+
+const Barbearia = () => <Agenda titulo="Seu corte, na sua hora." />;
+const Clinica = () => <Agenda titulo="Marque a sua consulta." />;
+
+const minis = {
+  barbearia: { classe: "pv-barber", Site: Barbearia },
+  clinica: { classe: "pv-barber", Site: Clinica },
+  pizzaria: { classe: "pv-food", Site: Pizzaria },
+  oficina: { classe: "pv-food", Site: Oficina },
+  loja: { classe: "pv-store", Site: Loja },
+  imobiliaria: { classe: "pv-estate", Site: Imobiliaria },
+};
+export type Mini = keyof typeof minis;
+
+/** Uma miniatura só, para as páginas por tipo de negócio. */
+export function SiteMini({ tipo }: { tipo: Mini }) {
+  const { classe, Site } = minis[tipo];
+  return (
+    <div className={`pv ${classe} on`} role="img" aria-label="Exemplo de site">
+      <Site />
+    </div>
   );
 }
 

@@ -3,6 +3,7 @@ import { linkWhatsApp, MENSAGENS, WHATSAPP_EXIBICAO } from "@/config/contato";
 import { DISCLAIMER } from "@/config/legal";
 
 const links = [
+  { href: "/negocios", label: "Por negócio" },
   { href: "/sobre", label: "Sobre" },
   { href: "/termos", label: "Termos" },
   { href: "/privacidade", label: "Privacidade" },

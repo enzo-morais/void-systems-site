@@ -15,6 +15,14 @@ export interface Cenario {
 
 export const cenarios: Cenario[] = [
   {
+    negocio: "Barbearia",
+    falas: ["Tem horário pra corte amanhã?", "Tenho sim! Qual prefere?", "14:30", "Corte amanhã às 14:30. Fecho?", "Fechou", "Horário marcado! Até amanhã."],
+    opcoes: ["10:00", "14:30"],
+    quadro: "Sua agenda",
+    linhas: [["Barba", "Atendido"], ["Corte", "Hoje, 16h"], ["Combo", "Hoje, 17h"]],
+    novo: ["Corte marcado", "Amanhã, 14:30"],
+  },
+  {
     negocio: "Imobiliária",
     falas: ["Oi, vi a casa do centro no site", "Ela está disponível! Quer visitar?", "Sábado", "Sábado às 10h. Posso marcar?", "Pode sim", "Visita marcada! Até sábado."],
     opcoes: ["Sexta", "Sábado"],

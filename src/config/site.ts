@@ -46,6 +46,9 @@ export const duvidas: { q: string; a: string; home?: boolean }[] = [
   { q: "Posso desistir depois de contratar?", a: `Sim. Você tem ${POLICY.ARREPENDIMENTO_DIAS} dias corridos pra desistir sem dar motivo e receber o valor de volta. Os detalhes estão na Política de Reembolso.` },
 ];
 
+/** Quem faz a VØID (página /sobre). `funcao` e `texto` são opcionais: aparecem quando forem preenchidos. */
+export const equipe: { nome: string; funcao?: string; texto?: string }[] = [{ nome: "Enzo" }, { nome: "Eduardo" }, { nome: "Ryan" }];
+
 /** Clientes atendidos (página /clientes). Só clientes reais. */
 export const clientes = [
   { nome: "Rust Brasil", oque: "Site" },

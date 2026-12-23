@@ -5,9 +5,10 @@ import { ArrowUp } from "lucide-react";
 import { linkWhatsApp, PEDIDOS } from "@/config/contato";
 
 /** Chamada final: a pessoa escolhe o que precisa e a mensagem já sai pronta para o WhatsApp. */
-export function Cta({ title = "O que você precisa?", inicial = 0 }: { title?: string; inicial?: number }) {
+export function Cta({ title = "O que você precisa?", inicial = 0, mensagem: propria }: { title?: string; inicial?: number; mensagem?: string }) {
   const [escolha, setEscolha] = useState(inicial);
-  const { mensagem } = PEDIDOS[escolha];
+  // `mensagem` troca o texto da opção que já vem marcada (páginas por tipo de negócio)
+  const mensagem = propria && escolha === inicial ? propria : PEDIDOS[escolha].mensagem;
   return (
     <section className="sec cta" aria-labelledby="titulo-cta">
       <div className="wrap">
