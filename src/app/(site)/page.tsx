@@ -1,5 +1,5 @@
-import { CaseNavalha } from "@/components/site/CaseNavalha";
 import { Cta } from "@/components/site/Cta";
+import { Exemplos } from "@/components/site/Exemplos";
 import { FaqHome } from "@/components/site/Faq";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Hero } from "@/components/site/Hero";
@@ -18,7 +18,7 @@ export default function Home() {
       <Hero />
       <Services />
       <WhatsAppDemo />
-      <CaseNavalha />
+      <Exemplos />
       <Steps />
       <FaqHome />
       <Cta />

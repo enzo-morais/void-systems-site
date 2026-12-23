@@ -141,6 +141,21 @@
 .lg .case-text > p { max-width: 40ch; margin: 14px 0 24px; font-size: 17px; line-height: 1.5; color: #c6c6c6; }
 .lg .case-text > .case-note { margin: 20px 0 0; font-size: 14px; color: #b8b8b8; }
 
+/* ---- exemplos lado a lado ---- */
+.lg .demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 20px; margin-top: clamp(28px, 4vw, 48px); }
+.lg .demos a { display: block; border-radius: 24px; }
+.lg .demos img { width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 24px; transition: border-color 0.4s var(--spring); }
+.lg .demos-t { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; }
+.lg .demos h3 { font-size: clamp(22px, 2vw, 30px); }
+.lg .demos-k { display: block; margin-top: 4px; color: #b8b8b8; }
+.lg .demos-t svg { flex-shrink: 0; transition: transform 0.4s var(--spring); }
+@media (hover: hover) {
+  .lg .demos a:hover img { border-color: rgba(255, 255, 255, 0.55); }
+  .lg .demos a:hover svg { transform: translate(3px, -3px); }
+}
+.lg .demos p { max-width: 44ch; margin-top: 8px; font-size: 17px; line-height: 1.5; color: #c6c6c6; }
+.lg .wrap > .case-note { margin-top: 32px; font-size: 14px; color: #b8b8b8; }
+
 /* ---- passos ---- */
 .lg .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .lg .steps li { padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.3); }

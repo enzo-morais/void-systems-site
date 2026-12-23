@@ -2,6 +2,7 @@
 // Cada página precisa ter texto próprio. Copiar uma e trocar só o nome do negócio faz o Google ignorar ou punir o site.
 // O endereço da página é o `slug`. Página nova entra sozinha no sitemap e em /negocios.
 
+import type { ExemploId } from "./exemplos";
 import type { Mini } from "@/components/site/SitePreview";
 
 export interface Negocio {
@@ -21,8 +22,8 @@ export interface Negocio {
   duvidas: { q: string; a: string }[];
   /** Mensagem que vai pronta para o WhatsApp. */
   mensagem: string;
-  /** Mostra a Navalha Studio (projeto demonstrativo de barbearia). */
-  exemplo?: boolean;
+  /** Site demonstrativo mostrado na página (config/exemplos.ts). */
+  exemplo?: ExemploId;
 }
 
 export const negocios: Negocio[] = [
@@ -48,7 +49,7 @@ export const negocios: Negocio[] = [
       { titulo: "Agenda do dia no celular", desc: "Você abre o painel e vê quem é o próximo." },
     ],
     cenario: "Barbearia",
-    exemplo: true,
+    exemplo: "navalha",
     duvidas: [
       { q: "Funciona pra quem trabalha sozinho?", a: "Funciona. Com um barbeiro só, o cliente nem vê a escolha de profissional: vai direto pro serviço e o horário." },
       { q: "E quem prefere marcar pelo WhatsApp?", a: "Continua marcando. A automação consulta a mesma agenda do site, então os dois nunca dão o mesmo horário." },
@@ -59,6 +60,7 @@ export const negocios: Negocio[] = [
   {
     slug: "site-para-pizzaria",
     nome: "Pizzaria e lanchonete",
+    exemplo: "forno",
     seo: {
       title: "Site para pizzaria e lanchonete com cardápio | VØID Systems",
       description: "Cardápio online próprio para pizzaria e lanchonete: o cliente monta o pedido no site e ele chega organizado pra você. Peça um orçamento.",

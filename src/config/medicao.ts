@@ -13,6 +13,8 @@ export interface EventoNavegador {
   origem?: string;
   /** Mensagem pronta do botão clicado (só em clique_whatsapp). */
   mensagem?: string;
+  /** Nome do site de exemplo aberto (só em clique_exemplo). */
+  exemplo?: string;
   /** Marcação de campanha do link (?utm_source=...), se houver. */
   campanha?: { fonte?: string; meio?: string; nome?: string };
 }

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
-import { CaseNavalha } from "@/components/site/CaseNavalha";
 import { Cta } from "@/components/site/Cta";
+import { Exemplos } from "@/components/site/Exemplos";
 import { FaqList } from "@/components/site/Faq";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHead } from "@/components/site/PageHead";
@@ -85,7 +85,7 @@ export default async function NegocioPage({ params }: Props) {
       )}
 
       <WhatsAppDemo negocio={n.cenario} titulo={n.mini ? "E no WhatsApp" : undefined} />
-      {n.exemplo && <CaseNavalha />}
+      {n.exemplo && <Exemplos so={n.exemplo} />}
 
       <section className="sec" aria-labelledby="titulo-duvidas">
         <div className="wrap g12 split">

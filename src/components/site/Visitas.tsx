@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { pageview } from "@vercel/analytics";
 import { Analytics } from "@vercel/analytics/next";
-import { CASE_URL } from "@/config/contato";
+import { exemplos } from "@/config/exemplos";
 import type { EventoNavegador } from "@/config/medicao";
 
 const ATIVO = process.env.NODE_ENV === "production";
@@ -48,9 +48,10 @@ export function Visitas() {
         registrar({ tipo: "clique_whatsapp", pagina, mensagem: new URL(link.href).searchParams.get("text") ?? undefined });
         const path = `/clique-no-whatsapp${pagina === "/" ? "/inicio" : pagina}`;
         pageview({ route: path, path });
-      } else if (link.href.startsWith(CASE_URL)) {
-        registrar({ tipo: "clique_exemplo", pagina });
+        return;
       }
+      const exemplo = Object.values(exemplos).find((x) => link.href.startsWith(x.url));
+      if (exemplo) registrar({ tipo: "clique_exemplo", pagina, exemplo: exemplo.nome });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

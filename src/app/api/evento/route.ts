@@ -124,6 +124,7 @@ export async function POST(req: NextRequest) {
     visitante,
     origem: dominio(e.origem, host),
     mensagem: e.tipo === "clique_whatsapp" ? texto(e.mensagem, 200) : null,
+    exemplo: e.tipo === "clique_exemplo" ? texto(e.exemplo, 60) : null,
     campanha: { fonte: texto(e.campanha?.fonte, 60), meio: texto(e.campanha?.meio, 60), nome: texto(e.campanha?.nome, 60) },
     pais: texto(h.get("x-vercel-ip-country"), 2),
     estado: texto(h.get("x-vercel-ip-country-region"), 3),

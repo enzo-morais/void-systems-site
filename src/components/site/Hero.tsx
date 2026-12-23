@@ -1,4 +1,4 @@
-import { CASE_URL, linkWhatsApp } from "@/config/contato";
+import { linkWhatsApp } from "@/config/contato";
 import { HeroTitle } from "./HeroTitle";
 
 export function Hero() {
@@ -11,8 +11,8 @@ export function Hero() {
           <a href={linkWhatsApp()} target="_blank" rel="noopener noreferrer" className="btn p">
             Pedir orçamento
           </a>
-          <a href={CASE_URL} target="_blank" rel="noopener noreferrer" className="btn s">
-            Ver um exemplo
+          <a href="#exemplo" className="btn s">
+            Ver exemplos
           </a>
         </div>
       </div>

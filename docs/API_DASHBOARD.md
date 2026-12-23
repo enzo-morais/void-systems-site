@@ -38,6 +38,7 @@ Exemplo de corpo:
   "visitante": "a81f03c29be4475d10ce",
   "origem": null,
   "mensagem": "Oi! Quero um site pra minha barbearia.",
+  "exemplo": null,
   "campanha": { "fonte": null, "meio": null, "nome": null },
   "pais": "BR",
   "estado": "PR",
@@ -58,6 +59,7 @@ Exemplo de corpo:
 | `visitante` | texto | Código anônimo que **muda todo dia** (à meia-noite UTC, 21h de Brasília) |
 | `origem` | texto ou `null` | Domínio de onde a pessoa veio, como `google.com`. Só na primeira página. `null` = acesso direto ou desconhecido |
 | `mensagem` | texto ou `null` | Mensagem pronta do botão clicado. Só em `clique_whatsapp` |
+| `exemplo` | texto ou `null` | Nome do site de demonstração aberto, como `Forno Norte`. Só em `clique_exemplo` |
 | `campanha` | objeto | `utm_source`, `utm_medium` e `utm_campaign` do link. Só na primeira página |
 | `pais` | texto ou `null` | Sigla de 2 letras, como `BR` |
 | `estado` | texto ou `null` | Sigla da região, como `PR` |
@@ -70,7 +72,7 @@ Exemplo de corpo:
 |---|---|
 | `visita` | Uma página foi aberta |
 | `clique_whatsapp` | Clicou em um botão que abre o WhatsApp. É o número mais importante: indica interesse em contratar |
-| `clique_exemplo` | Abriu o site de demonstração (Navalha Studio) |
+| `clique_exemplo` | Abriu um dos sites de demonstração. O campo `exemplo` diz qual |
 
 Podem surgir campos e tipos novos. Ignore o que não conhecer em vez de dar erro.
 
@@ -137,6 +139,7 @@ create table eventos_site (
   visitante  text not null,
   origem     text,
   mensagem   text,
+  exemplo    text,
   utm_fonte  text,
   utm_meio   text,
   utm_nome   text,
@@ -209,7 +212,7 @@ import { createHmac, randomUUID } from "node:crypto";
 const [url, segredo] = process.argv.slice(2);
 const corpo = JSON.stringify({
   versao: 1, id: randomUUID(), tipo: "clique_whatsapp", data: new Date().toISOString(),
-  pagina: "/teste", visitante: "teste", origem: "google.com", mensagem: "Oi! Isto é um teste.",
+  pagina: "/teste", visitante: "teste", origem: "google.com", mensagem: "Oi! Isto é um teste.", exemplo: null,
   campanha: { fonte: null, meio: null, nome: null },
   pais: "BR", estado: "PR", aparelho: "celular", navegador: "Chrome",
 });

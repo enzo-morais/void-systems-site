@@ -6,9 +6,6 @@ export const WHATSAPP_CONTATO = "5543920036280";
 /** O mesmo número do jeito que aparece na tela. */
 export const WHATSAPP_EXIBICAO = WHATSAPP_CONTATO.replace(/^55(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
 
-/** Site demonstrativo mostrado como exemplo. */
-export const CASE_URL = "https://navalha-studio-seven.vercel.app";
-
 /** Mensagens que já vão escritas quando a pessoa abre a conversa. */
 export const MENSAGENS = {
   orcamento: "Oi! Vi o site da VØID e quero um orçamento.",

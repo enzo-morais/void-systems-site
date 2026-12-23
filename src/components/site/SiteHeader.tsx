@@ -9,7 +9,7 @@ import { installLens } from "./lens";
 
 const navLinks = [
   { href: "/#servicos", label: "Serviços" },
-  { href: "/#exemplo", label: "Exemplo" },
+  { href: "/#exemplo", label: "Exemplos" },
   { href: "/como-funciona", label: "Como funciona" },
   { href: "/faq", label: "Dúvidas" },
 ];

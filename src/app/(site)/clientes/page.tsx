@@ -1,5 +1,5 @@
-import { CaseNavalha } from "@/components/site/CaseNavalha";
 import { Cta } from "@/components/site/Cta";
+import { Exemplos } from "@/components/site/Exemplos";
 import { PageHead } from "@/components/site/PageHead";
 import { clientes } from "@/config/site";
 import { pageMetadata } from "@/config/seo";
@@ -20,7 +20,7 @@ export default function ClientesPage() {
           ))}
         </ul>
       </div>
-      <CaseNavalha />
+      <Exemplos />
       <Cta title="O próximo pode ser o seu." />
     </>
   );
