@@ -27,8 +27,8 @@ export interface PageSeo {
 /** Título e descrição de cada página pública. A chave é o nome usado em pageMetadata("..."). */
 export const pages = {
   home: {
-    title: "VØID Systems: sites para pequenos negócios",
-    description: "Sites com agenda online, feitos sob medida para pequenos negócios. Peça um orçamento.",
+    title: "VØID Systems: sites, automações e sistemas",
+    description: "Sites, automações de WhatsApp e sistemas feitos sob medida para o seu negócio. Peça um orçamento.",
   },
   bots: {
     title: "Bots de Discord | VØID Systems",

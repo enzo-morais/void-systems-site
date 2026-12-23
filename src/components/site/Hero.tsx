@@ -5,7 +5,7 @@ export function Hero() {
     <section className="hero" aria-labelledby="titulo-home">
       <div className="wrap">
         <h1 id="titulo-home">Seu negócio no ar.</h1>
-        <p>Sites com agenda online, feitos sob medida para pequenos negócios.</p>
+        <p>Sites, automações e sistemas feitos sob medida.</p>
         <div className="btns">
           <a href={linkWhatsApp()} target="_blank" rel="noopener noreferrer" className="btn p">
             Pedir orçamento

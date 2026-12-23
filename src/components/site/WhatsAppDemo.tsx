@@ -6,27 +6,27 @@ import { RotateCcw, SkipForward } from "lucide-react";
 interface Message {
   from: "cliente" | "ia";
   text: string;
-  /** Horários oferecidos, mostrados como botões. */
+  /** Opções oferecidas, mostradas como botões. */
   slots?: string[];
   /** Passo em que a mensagem aparece (na IA, o passo anterior mostra "digitando"). */
   at: number;
 }
 
 const messages: Message[] = [
-  { from: "cliente", at: 1, text: "Oi, tem horário sexta à tarde?" },
-  { from: "ia", at: 3, text: "Tem sim! Qual fica melhor?", slots: ["14:00", "15:30", "17:00"] },
-  { from: "cliente", at: 4, text: "15:30" },
-  { from: "ia", at: 6, text: "Corte na sexta, às 15:30. Posso confirmar?" },
+  { from: "cliente", at: 1, text: "Oi, queria 2 x-salada" },
+  { from: "ia", at: 3, text: "Anotado! Como prefere?", slots: ["Entrega", "Retirada"] },
+  { from: "cliente", at: 4, text: "Entrega" },
+  { from: "ia", at: 6, text: "2 x-salada pra entrega. Posso confirmar?" },
   { from: "cliente", at: 7, text: "Pode sim" },
-  { from: "ia", at: 9, text: "Marcado! Uma hora antes eu te lembro." },
+  { from: "ia", at: 9, text: "Pedido confirmado! Aviso quando sair." },
 ];
 
-const agenda = [
-  { time: "13:00", busy: true },
-  { time: "14:00" },
-  { time: "15:30", booked: true },
-  { time: "17:00" },
-  { time: "18:00", busy: true },
+const pedidos = [
+  { item: "1 combo família", estado: "Entregue" },
+  { item: "2 sucos", estado: "Entregue" },
+  { item: "1 x-bacon", estado: "Saiu pra entrega" },
+  { item: "3 pastéis", estado: "Em preparo" },
+  { item: "2 x-salada", estado: "Pedido novo", novo: true },
 ];
 
 /** Tempo (ms) de espera antes de cada passo, do 1 ao último. */
@@ -35,7 +35,7 @@ const END = DELAYS.length;
 const BOOKED_AT = 9;
 
 /**
- * Simulação da conversa: o cliente pede, a IA oferece horários, confirma e a agenda do dono se preenche ao lado.
+ * Simulação da conversa: o cliente pede, a automação anota, confirma e o pedido aparece no painel do dono ao lado.
  * Roda uma vez, quando entra na tela. O HTML já sai completo: sem JavaScript ou com movimento reduzido, nada fica escondido.
  */
 export function WhatsAppDemo() {
@@ -87,8 +87,8 @@ export function WhatsAppDemo() {
     <section className="sec" aria-labelledby="titulo-demo">
       <div className="wrap">
         <div className="sec-top">
-          <h2 id="titulo-demo">Do &ldquo;oi&rdquo; ao horário marcado</h2>
-          <p>O cliente pede, a sua agenda se preenche.</p>
+          <h2 id="titulo-demo">Do &ldquo;oi&rdquo; ao pedido feito</h2>
+          <p>O cliente escreve, o pedido chega pronto.</p>
         </div>
 
         <div className="g12 demo">
@@ -116,7 +116,7 @@ export function WhatsAppDemo() {
                     {m.slots && (
                       <span className="msg-slots">
                         {m.slots.map((s) => (
-                          <span key={s} className={s === "15:30" && step >= 4 ? "on" : undefined}>
+                          <span key={s} className={s === "Entrega" && step >= 4 ? "on" : undefined}>
                             {s}{" "}
                           </span>
                         ))}
@@ -131,18 +131,15 @@ export function WhatsAppDemo() {
           <div className="demo-side">
             <div className="glass acc demo-agenda">
               <div className="demo-head">
-                <p>Sua agenda, sexta</p>
+                <p>Seus pedidos</p>
               </div>
               <ul>
-                {agenda.map((a) => {
-                  const filled = a.booked && booked;
-                  return (
-                    <li key={a.time} className={filled ? "new" : a.busy ? "busy" : undefined}>
-                      <b>{a.time}</b>
-                      <span>{filled ? "Corte marcado" : a.busy ? "Ocupado" : "Livre"}</span>
-                    </li>
-                  );
-                })}
+                {pedidos.map((p) => (
+                  <li key={p.item} className={p.novo ? (booked ? "new" : "wait") : undefined}>
+                    <b>{p.item}</b>
+                    <span>{p.estado}</span>
+                  </li>
+                ))}
               </ul>
             </div>
             <p className="demo-note">Simulação.</p>

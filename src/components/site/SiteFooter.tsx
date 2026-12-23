@@ -33,7 +33,7 @@ export function SiteFooter() {
             <p className="logo">
               VØID <span>Systems</span>
             </p>
-            <p className="foot-about">Sites para pequenos negócios.</p>
+            <p className="foot-about">Sites, automações e sistemas sob medida.</p>
           </div>
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
