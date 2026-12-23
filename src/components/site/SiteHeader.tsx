@@ -11,7 +11,6 @@ const navLinks = [
   { href: "/#servicos", label: "Serviços" },
   { href: "/#exemplo", label: "Exemplo" },
   { href: "/como-funciona", label: "Como funciona" },
-  { href: "/clientes", label: "Clientes" },
   { href: "/faq", label: "Dúvidas" },
 ];
 

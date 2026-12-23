@@ -3,7 +3,7 @@ import { negocios } from "@/config/negocios";
 import { SITE_URL } from "@/config/store";
 
 // sitemap.xml: todas as páginas do site.
-const pages = ["", "/como-funciona", "/clientes", "/faq", "/sobre", "/termos", "/privacidade", "/reembolso", "/negocios", ...negocios.map((n) => `/${n.slug}`)];
+const pages = ["", "/como-funciona", "/faq", "/sobre", "/termos", "/privacidade", "/reembolso", "/negocios", ...negocios.map((n) => `/${n.slug}`)];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.map((path) => ({

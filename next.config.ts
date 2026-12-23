@@ -29,13 +29,16 @@ const securityHeaders = [
 // Endereços que existiam antes de o site virar só vitrine: levam ao início, para links antigos não caírem em erro.
 const antigos = ["/bots", "/produtos", "/equipe", "/login", "/perfil", "/meus-bots", "/discloud", "/dashboard"];
 
+// Página Clientes desativada por enquanto. Para voltar: apague esta linha e devolva "/clientes" ao menu (SiteHeader) e ao sitemap.
+const desativadas = ["/clientes"];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   async redirects() {
-    return antigos.map((p) => ({ source: `${p}/:resto*`, destination: "/", permanent: false }));
+    return [...antigos, ...desativadas].map((p) => ({ source: `${p}/:resto*`, destination: "/", permanent: false }));
   },
   images: { formats: ["image/avif", "image/webp"] },
 };
