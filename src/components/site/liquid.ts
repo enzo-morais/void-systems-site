@@ -7,7 +7,7 @@ const MAX = 24;
 const VERTEX = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 const FRAGMENT = `precision highp float;
 #define MAX ${MAX}
-uniform vec2 r,mo;uniform float t,dpr,sc,vel,mi;uniform int N;
+uniform vec3 ac;uniform vec2 r,mo;uniform float t,dpr,sc,vel,mi;uniform int N;
 uniform vec4 R[MAX];uniform vec2 K[MAX];
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -23,11 +23,11 @@ float lit(vec2 px){
  float f=fbm(uv+(3.5+vel*.7)*w);
  float bands=.5+.5*sin(f*12.+length(w)*6.);
  return smoothstep(.45,.8,f)*.5+smoothstep(.4,0.,bands)*.5;}
-/* paleta: preto com veios cinza e brilho quase branco nas cristas (troque aqui pra mudar a cor do líquido) */
+/* paleta: preto com veios cinza bem escuros e a cor de destaque (--accent, em theme.css) só nas cristas (troque aqui pra mudar a cor do líquido) */
 vec3 pal(float l){
  vec3 base=vec3(.03);
- vec3 c=mix(base,vec3(.22),smoothstep(.05,.85,l));
- c+=vec3(1.)*pow(smoothstep(.6,1.,l),3.)*.07;
+ vec3 c=mix(base,vec3(.13),smoothstep(.05,.85,l));
+ c+=ac*.62*pow(smoothstep(.5,1.,l),2.);
  return c*(1.+vel*.08);}
 float sdb(vec2 p,vec2 b,float rr){vec2 q=abs(p)-b+rr;return length(max(q,0.))+min(max(q.x,q.y),0.)-rr;}
 void main(){
@@ -97,7 +97,7 @@ export function startLiquid(canvas: HTMLCanvasElement, { isPaused, onUnsupported
   gl.enableVertexAttribArray(position);
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
   const u = (name: string) => gl.getUniformLocation(program, name);
-  const U = { r: u("r"), t: u("t"), dpr: u("dpr"), N: u("N"), R: u("R"), K: u("K"), sc: u("sc"), vel: u("vel"), mo: u("mo"), mi: u("mi") };
+  const U = { r: u("r"), t: u("t"), dpr: u("dpr"), N: u("N"), R: u("R"), K: u("K"), sc: u("sc"), vel: u("vel"), mo: u("mo"), mi: u("mi"), ac: u("ac") };
 
   const abort = new AbortController();
   const { signal } = abort;
@@ -113,6 +113,9 @@ export function startLiquid(canvas: HTMLCanvasElement, { isPaused, onUnsupported
     canvas.width = Math.round(width() * scale);
     canvas.height = Math.round(height() * scale);
     gl.viewport(0, 0, canvas.width, canvas.height);
+    const accent = getComputedStyle(canvas).getPropertyValue("--accent").trim();
+    const rgb = /^#[0-9a-f]{6}$/i.test(accent) ? parseInt(accent.slice(1), 16) : 0;
+    gl.uniform3f(U.ac, (rgb >> 16) / 255, ((rgb >> 8) & 255) / 255, (rgb & 255) / 255);
     radii = new WeakMap();
     dirty = true;
   };
