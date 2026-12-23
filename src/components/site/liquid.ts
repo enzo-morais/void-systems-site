@@ -27,7 +27,7 @@ float lit(vec2 px){
 vec3 pal(float l){
  vec3 base=vec3(.03);
  vec3 c=mix(base,vec3(.13),smoothstep(.05,.85,l));
- c+=ac*.62*pow(smoothstep(.5,1.,l),2.);
+ float a=pow(smoothstep(.5,1.,l),2.);c=c*(1.-a*.7)+ac*a;
  return c*(1.+vel*.08);}
 float sdb(vec2 p,vec2 b,float rr){vec2 q=abs(p)-b+rr;return length(max(q,0.))+min(max(q.x,q.y),0.)-rr;}
 void main(){

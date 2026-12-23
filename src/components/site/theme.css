@@ -9,7 +9,7 @@ body:has(.lg) { background: #0a0a0a; overflow-x: clip; }
 .lg {
   color-scheme: dark;
   /* 60 preto (fundo), 30 branco (textos), 10 cor de destaque. Troque só aqui: botões, destaques e o líquido usam esta cor (em #rrggbb) */
-  --accent: #0e5a3c;
+  --accent: #0e2a57;
   --accent-hi: color-mix(in srgb, var(--accent) 84%, #fff);
   --ink: #f4f4f4;
   --soft: #a8a8a8;
