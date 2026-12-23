@@ -1,6 +1,6 @@
 // TEXTOS JURÍDICOS: o único arquivo para editar os Termos, a Política de Privacidade e a Política de Reembolso.
 //
-// Versão 3.0: o site virou só vitrine (sem conta, login ou painel). Versão 3.1: pagamentos pelo Mercado Pago.
+// Versão 3.0: o site virou só vitrine (sem conta, login ou painel). Versão 3.1: pagamento por Pix, cartão, boleto e outras formas.
 //
 // ATENÇÃO: os textos abaixo são um MODELO e precisam de revisão de advogado antes de serem publicados.
 // Prazos e números dos textos (7 dias, 5 dias úteis...) ficam em POLICY, logo abaixo.
@@ -11,7 +11,7 @@ import { WHATSAPP_EXIBICAO } from "./contato";
 export const POLICY = {
   /** Direito de arrependimento (CDC, art. 49). A lei fixa 7 dias corridos para compras fora do estabelecimento. */
   ARREPENDIMENTO_DIAS: 7,
-  /** Prazo para pedir a devolução ao Mercado Pago (ou fazer a transferência) depois do pedido do cliente. MODELO: confirme se a operação consegue cumprir. */
+  /** Prazo para fazer a devolução depois do pedido do cliente. MODELO: confirme se a operação consegue cumprir. */
   DEVOLUCAO_DIAS_UTEIS: 5,
   /** "Tempo relevante" fora do ar, por culpa da VØID, a partir do qual há proporcional ou crédito. MODELO. */
   FALHA_RELEVANTE_HORAS: 24,
@@ -74,7 +74,7 @@ export const termos = (): LegalDoc => ({
       blocks: [
         UL([
           "O preço é o do orçamento aceito por você, em reais.",
-          "O pagamento é feito pelo Mercado Pago, por Pix, cartão, boleto ou outra forma disponível lá. O orçamento diz se o valor é cobrado uma vez, por mês ou das duas formas.",
+          "O pagamento é feito por Pix, cartão, boleto ou outra forma disponível na hora de pagar. O orçamento diz se o valor é cobrado uma vez, por mês ou das duas formas.",
           `Se um pagamento não for feito, avisamos pelo canal de atendimento. Depois do prazo dado no aviso (modelo: ${POLICY.AVISO_SUSPENSAO_DIAS} dias), podemos suspender o serviço até a regularização. Nada é apagado durante a suspensão sem novo aviso.`,
           "Pedidos de devolução seguem a Política de Reembolso.",
         ]),
@@ -189,12 +189,12 @@ export const reembolso = (): LegalDoc => ({
     {
       title: "Como devolvemos o valor",
       blocks: [
-        P(`Fazemos a devolução em até ${POLICY.DEVOLUCAO_DIAS_UTEIS} dias úteis depois do seu pedido, pelo Mercado Pago. Na desistência dentro dos ${POLICY.ARREPENDIMENTO_DIAS} dias, você recebe de volta o valor total que pagou. Como ele chega depende da forma de pagamento:`),
+        P(`Fazemos a devolução em até ${POLICY.DEVOLUCAO_DIAS_UTEIS} dias úteis depois do seu pedido. Na desistência dentro dos ${POLICY.ARREPENDIMENTO_DIAS} dias, você recebe de volta o valor total que pagou. Como ele chega depende da forma de pagamento:`),
         UL([
           "Pix: volta para a conta de onde saiu o pagamento.",
           "Cartão: o valor é estornado no próprio cartão. O prazo para aparecer na fatura depende do banco ou da operadora.",
           "Boleto: como não há uma conta de origem, combinamos com você no WhatsApp onde receber. A conta precisa estar no seu nome.",
-          "Outras formas: volta pelo mesmo meio, quando o Mercado Pago permitir. Se não der, combinamos outra forma com você, sem custo.",
+          "Outras formas: volta pelo mesmo meio, quando for possível. Se não der, combinamos outra forma com você, sem custo.",
         ]),
       ],
     },
@@ -239,7 +239,7 @@ export const privacidade = (): LegalDoc => ({
         UL([
           "Conversa com a gente no WhatsApp: o seu número, o nome do perfil e o que você nos mandar para montar o orçamento e o projeto.",
           "Contratação: nome, contato, o que foi combinado, valor e comprovante de pagamento.",
-          "Pagamento: é processado pelo Mercado Pago, que recebe os dados necessários para a cobrança. Nós recebemos a confirmação, o valor e a forma de pagamento, mas não o número completo nem o código de segurança do seu cartão.",
+          "Pagamento: é processado por uma empresa de pagamentos, que recebe os dados necessários para a cobrança. Nós recebemos a confirmação, o valor e a forma de pagamento, mas não o número completo nem o código de segurança do seu cartão.",
           "Registros de clientes antigos: até dezembro de 2026 este site teve área do cliente. Os dados de conta, cadastro, pedidos, comprovantes e candidaturas daquela época podem continuar guardados, em armazenamento privado, pelos prazos abaixo.",
           "Navegação: registros técnicos do provedor de hospedagem, como endereço IP e horário de acesso. Este site não tem cadastro, login nem formulário.",
           "Nos sites e no atendimento por WhatsApp que operamos para os nossos clientes: veja a seção \"Dados tratados para os nossos clientes\".",
@@ -271,7 +271,7 @@ export const privacidade = (): LegalDoc => ({
           "n8n: execução das automações.",
           "Vercel: hospedagem do site.",
           "Supabase: banco de dados (incluindo agendamentos) e armazenamento, incluindo os registros de clientes antigos.",
-          "Mercado Pago: processamento dos pagamentos e das devoluções.",
+          "Empresa de pagamentos: processamento dos pagamentos e das devoluções.",
           "Serviços contábeis ou fiscais, quando necessário para cumprir obrigações legais.",
           "Autoridades públicas, quando a lei exigir.",
         ]),
