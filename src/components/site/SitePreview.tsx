@@ -34,7 +34,9 @@ function Loja() {
     <>
       <div className="pv-bar">
         <b>Nova coleção</b>
-        <ShoppingBag size={20} strokeWidth={1.6} />
+        <span>
+          <ShoppingBag size={20} strokeWidth={1.6} />
+        </span>
       </div>
       <ul className="pv-shop">
         <li>
