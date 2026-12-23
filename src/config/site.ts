@@ -38,12 +38,12 @@ export const duvidas: { q: string; a: string; home?: boolean }[] = [
   { home: true, q: "Quanto tempo leva pra ficar pronto?", a: "Depende do que entra no projeto: um site simples sai antes de um site com agendamento. O prazo é combinado no orçamento, antes de começar." },
   { home: true, q: "Preciso já ter um site?", a: "Não. A gente faz do zero. Se você já tem um, manda o link na conversa e a gente vê o que dá pra aproveitar." },
   { home: true, q: "Quanto custa?", a: "É sob orçamento, porque cada negócio precisa de uma coisa. Você recebe o valor e o que está incluído antes de decidir, sem compromisso." },
-  { home: true, q: "Como eu pago?", a: "Por enquanto, só por Pix." },
+  { home: true, q: "Como eu pago?", a: "Por Pix, cartão, boleto e outras formas, pelo Mercado Pago." },
   { q: "O WhatsApp marca horário sozinho?", a: "Sim, com inteligência artificial. Ela consulta os horários livres da sua agenda e sempre pede a confirmação do cliente antes de marcar, remarcar ou cancelar." },
-  { q: "O meu cliente precisa criar conta?", a: "Não. Pra marcar pelo site ele entra só com o número do WhatsApp e um código. Sem senha e sem aplicativo." },
+  { q: "O meu cliente precisa criar conta?", a: "Não. Ele coloca o número do WhatsApp e um código, e faz isso uma vez só. Sem senha e sem aplicativo." },
   { q: "Como eu acompanho os agendamentos?", a: "Pelo painel do dono, que mostra a agenda do dia ao vivo. Você também recebe um aviso no WhatsApp quando alguém marca um horário novo." },
   { q: "Posso contratar só o site?", a: "Pode. Agenda e WhatsApp automático entram se fizerem sentido pra você." },
-  { q: "Posso desistir depois de contratar?", a: `Sim. Você tem ${POLICY.ARREPENDIMENTO_DIAS} dias corridos pra desistir sem dar motivo e receber o valor de volta pelo Pix. Os detalhes estão na Política de Reembolso.` },
+  { q: "Posso desistir depois de contratar?", a: `Sim. Você tem ${POLICY.ARREPENDIMENTO_DIAS} dias corridos pra desistir sem dar motivo e receber o valor de volta. Os detalhes estão na Política de Reembolso.` },
 ];
 
 /** Clientes atendidos (página /clientes). Só clientes reais. */
