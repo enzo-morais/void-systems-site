@@ -1,22 +1,20 @@
 // PREVIEW DE LINK (Open Graph / Twitter card) E TÍTULOS DAS PÁGINAS: o único arquivo para editar.
 //
-// O que está aqui aparece quando o link do site é enviado no Discord, WhatsApp, Telegram, X etc., e nos resultados do Google.
+// O que está aqui aparece quando o link do site é enviado no WhatsApp, Telegram, X etc., e nos resultados do Google.
 // Nada disso mexe no layout nem nas cores do site.
 //
 // Como editar:
 //  - Textos de cada página: `pages` (título e descrição). A home usa `pages.home`.
 //  - O preview é só texto (título e descrição): o site não usa imagem de compartilhamento.
 //  - Endereço do site: SITE_URL em src/config/store.ts (o canonical e as URLs absolutas saem dele).
-//  - Cor da barrinha do embed no Discord: `themeColor`.
-//
-// Páginas privadas (painel, perfil, login, meus bots, bots hospedados) NÃO usam este arquivo: ficam com noindex e sem preview.
+//  - Cor da barra do navegador no celular: `themeColor`.
 
 import type { Metadata } from "next";
 import { SITE_URL } from "./store";
 
 export const SITE_NAME = "VØID Systems";
 
-/** Cor da barrinha do embed no Discord e da barra do navegador no celular. */
+/** Cor da barra do navegador no celular. */
 export const themeColor = "#0a0a0a";
 
 export interface PageSeo {
@@ -29,10 +27,6 @@ export const pages = {
   home: {
     title: "VØID Systems: sites, automações e sistemas",
     description: "Sites, automações de WhatsApp e sistemas feitos sob medida para o seu negócio. Peça um orçamento.",
-  },
-  bots: {
-    title: "Bots de Discord | VØID Systems",
-    description: "Informações para quem já é cliente de bots da VØID Systems. Não estamos pegando projetos novos de bot.",
   },
   "como-funciona": {
     title: "Como funciona | VØID Systems",
@@ -49,10 +43,6 @@ export const pages = {
   sobre: {
     title: "Sobre | VØID Systems",
     description: "A VØID Systems cria sites e automação de WhatsApp para pequenos negócios: barbearia, lava-car, lanchonete, loja e outros.",
-  },
-  equipe: {
-    title: "Trabalhe com a gente | VØID Systems",
-    description: "Candidate-se para vender sites e automação de WhatsApp da VØID Systems: comissão por venda e horário flexível.",
   },
   termos: {
     title: "Termos de Uso | VØID Systems",
@@ -73,25 +63,22 @@ export type PageKey = keyof typeof pages;
 /** Caminho (canonical) de cada página. */
 const paths: Record<PageKey, string> = {
   home: "/",
-  bots: "/bots",
   "como-funciona": "/como-funciona",
   clientes: "/clientes",
   faq: "/faq",
   sobre: "/sobre",
-  equipe: "/equipe",
   termos: "/termos",
   privacidade: "/privacidade",
   reembolso: "/reembolso",
 };
 
-/** Metadados completos de uma página pública: título, descrição, canonical, Open Graph e Twitter card (só texto). `index = false` tira a página do Google. */
-export function buildMetadata(seo: PageSeo, path: string, index = true): Metadata {
+/** Metadados completos de uma página pública: título, descrição, canonical, Open Graph e Twitter card (só texto). */
+export function buildMetadata(seo: PageSeo, path: string): Metadata {
   const url = `${SITE_URL}${path === "/" ? "/" : path}`;
   return {
     title: seo.title,
     description: seo.description,
     alternates: { canonical: url },
-    ...(index ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: seo.title,
       description: seo.description,
@@ -109,4 +96,4 @@ export function buildMetadata(seo: PageSeo, path: string, index = true): Metadat
 }
 
 /** Atalho para as páginas da lista `pages`. */
-export const pageMetadata = (key: PageKey): Metadata => buildMetadata(pages[key], paths[key], key !== "bots");
+export const pageMetadata = (key: PageKey): Metadata => buildMetadata(pages[key], paths[key]);

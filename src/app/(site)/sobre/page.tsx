@@ -20,10 +20,6 @@ const blocos = [
     titulo: "Com o que a gente trabalha",
     texto: ["n8n para as automações, Supabase para guardar a agenda, OpenAI para a conversa e Multchats, nossa empresa parceira de WhatsApp. Você não precisa entender nada disso pra usar."],
   },
-  {
-    titulo: "De onde a gente veio",
-    texto: ["Começamos fazendo bots e sistemas para comunidades no Discord. Hoje não pegamos projetos novos de bot, mas quem já é cliente continua sendo atendido."],
-  },
 ];
 
 export default function SobrePage() {

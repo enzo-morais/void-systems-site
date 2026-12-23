@@ -4,7 +4,7 @@ import { SiteHeader } from "./SiteHeader";
 import "./theme.css";
 import "./sections.css";
 
-/** Casca do site público e da área do cliente: fundo líquido, barra do topo, conteúdo e rodapé. O painel da equipe não usa. */
+/** Casca do site: fundo líquido, barra do topo, conteúdo e rodapé. */
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="lg">

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSession } from "next-auth/react";
 import { Menu, X } from "lucide-react";
 import { linkWhatsApp } from "@/config/contato";
 import { installLens } from "./lens";
@@ -17,15 +16,11 @@ const navLinks = [
 ];
 
 export function SiteHeader() {
-  const { data: session } = useSession();
   const pathname = usePathname();
   const bar = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  const isStaff = (session?.user as { isStaff?: boolean } | undefined)?.isStaff === true;
-  const account = session ? { href: "/perfil", label: "Perfil" } : { href: "/login", label: "Entrar" };
 
   useEffect(() => (bar.current ? installLens(bar.current) : undefined), []);
 
@@ -76,14 +71,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="bar-right">
-          {isStaff && (
-            <Link href="/dashboard" className="bar-link">
-              Painel
-            </Link>
-          )}
-          <Link href={account.href} className="bar-link" aria-current={current(account.href)}>
-            {account.label}
-          </Link>
           <a href={linkWhatsApp()} target="_blank" rel="noopener noreferrer" className="btn p">
             <span className="only-wide">Pedir orçamento</span>
             <span className="only-narrow">Orçamento</span>
@@ -95,7 +82,7 @@ export function SiteHeader() {
       </div>
 
       <nav id="menu-celular" className="drop" aria-label="Menu do celular" hidden={!open}>
-        {[...navLinks, ...(isStaff ? [{ href: "/dashboard", label: "Painel da equipe" }] : []), account].map((l) => (
+        {navLinks.map((l) => (
           <Link key={l.href} href={l.href} onClick={close} aria-current={current(l.href)}>
             {l.label}
           </Link>

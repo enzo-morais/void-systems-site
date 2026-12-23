@@ -44,11 +44,10 @@ export const duvidas: { q: string; a: string; home?: boolean }[] = [
   { q: "Como eu acompanho os agendamentos?", a: "Pelo painel do dono, que mostra a agenda do dia ao vivo. Você também recebe um aviso no WhatsApp quando alguém marca um horário novo." },
   { q: "Posso contratar só o site?", a: "Pode. Agenda e WhatsApp automático entram se fizerem sentido pra você." },
   { q: "Posso desistir depois de contratar?", a: `Sim. Você tem ${POLICY.ARREPENDIMENTO_DIAS} dias corridos pra desistir sem dar motivo e receber o valor de volta pelo Pix. Os detalhes estão na Política de Reembolso.` },
-  { q: "Vocês ainda fazem bots de Discord?", a: "Não estamos pegando projetos novos de bot. Quem já é cliente continua com o bot, o acesso em Meus bots (pelo perfil) e o suporte no Discord." },
 ];
 
 /** Clientes atendidos (página /clientes). Só clientes reais. */
 export const clientes = [
-  { nome: "Rust Brasil", oque: "Site e Discord" },
+  { nome: "Rust Brasil", oque: "Site" },
   { nome: "Junin", oque: "Vídeos de Rust" },
 ];

@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/store";
 
-// sitemap.xml: só as páginas públicas (as páginas de bots ficam de fora: não há projetos novos).
-const pages = ["", "/como-funciona", "/clientes", "/faq", "/sobre", "/equipe", "/termos", "/privacidade", "/reembolso"];
+// sitemap.xml: todas as páginas do site.
+const pages = ["", "/como-funciona", "/clientes", "/faq", "/sobre", "/termos", "/privacidade", "/reembolso"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.map((path) => ({

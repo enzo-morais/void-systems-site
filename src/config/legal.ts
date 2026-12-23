@@ -1,6 +1,6 @@
 // TEXTOS JURÍDICOS: o único arquivo para editar os Termos, a Política de Privacidade e a Política de Reembolso.
 //
-// Versão 2.0: foco em sites e automação de WhatsApp. As regras de bots continuam, só para quem já é cliente.
+// Versão 3.0: o site virou só vitrine (sem conta, login ou painel).
 //
 // ATENÇÃO: os textos abaixo são um MODELO e precisam de revisão de advogado antes de serem publicados.
 // Prazos e números dos textos (7 dias, 5 dias úteis...) ficam em POLICY, logo abaixo.
@@ -23,11 +23,11 @@ export const POLICY = {
   GUARDA_FISCAL_ANOS: 5,
 };
 
-export const LEGAL_VERSION = "2.0";
-export const LEGAL_UPDATED = "22/12/2026";
+export const LEGAL_VERSION = "3.0";
+export const LEGAL_UPDATED = "23/12/2026";
 
 /** Aviso do rodapé: sem vínculo com as plataformas. */
-export const DISCLAIMER = "VØID Systems não é afiliada ao WhatsApp nem ao Discord Inc.";
+export const DISCLAIMER = "VØID Systems. Sem vínculo com o WhatsApp.";
 
 // ---------------------------------------------------------------- estrutura dos documentos
 
@@ -55,7 +55,7 @@ export const termos = (): LegalDoc => ({
       title: "Identificação, aceitação e idade",
       blocks: [
         P(`Estes Termos valem para o uso deste site e dos serviços da VØID Systems ("nós"). Contato: WhatsApp ${WHATSAPP_EXIBICAO}.`),
-        P("A VØID Systems não é afiliada ao WhatsApp, à Meta nem ao Discord Inc. Essas marcas pertencem aos seus titulares."),
+        P("A VØID Systems não é afiliada ao WhatsApp nem à Meta. Essas marcas pertencem aos seus titulares."),
         P("Ao contratar ou usar os serviços, você aceita estes Termos, a Política de Privacidade e a Política de Reembolso."),
         P("O serviço é para maiores de 18 anos. Menores de idade só podem contratar com autorização e acompanhamento do responsável legal, que responde pela contratação."),
       ],
@@ -63,10 +63,10 @@ export const termos = (): LegalDoc => ({
     {
       title: "Serviços",
       blocks: [
-        P("Criamos sites e automação de WhatsApp para negócios: site, agendamento online, atendimento com inteligência artificial no WhatsApp, avisos automáticos e painel para acompanhar a agenda."),
+        P("Criamos sites, automações e sistemas sob medida para negócios. Este site é só de divulgação: a contratação acontece na conversa pelo WhatsApp."),
         P("O que está incluído em cada projeto, o prazo e o valor ficam descritos no orçamento, enviado antes de qualquer cobrança. O orçamento aceito faz parte da contratação."),
-        P("Bots de Discord: não aceitamos projetos novos. Quem já contratou continua com a hospedagem do bot e o suporte pelo Discord, nas condições combinadas."),
-        P("Mudanças relevantes no serviço serão avisadas pelo WhatsApp (ou pelo Discord, para clientes de bots) com antecedência razoável."),
+        P("Mudanças relevantes no serviço serão avisadas pelo WhatsApp com antecedência razoável."),
+        P("Quem já era cliente antes desta versão continua com as condições combinadas na contratação."),
       ],
     },
     {
@@ -75,7 +75,6 @@ export const termos = (): LegalDoc => ({
         UL([
           "O preço é o do orçamento aceito por você, em reais.",
           "O pagamento é feito por Pix. O orçamento diz se o valor é cobrado uma vez, por mês ou das duas formas.",
-          "Bots de Discord já contratados continuam com cobrança mensal, a cada 30 dias, por Pix.",
           `Se um pagamento não for feito, avisamos pelo canal de atendimento. Depois do prazo dado no aviso (modelo: ${POLICY.AVISO_SUSPENSAO_DIAS} dias), podemos suspender o serviço até a regularização. Nada é apagado durante a suspensão sem novo aviso.`,
           "Pedidos de devolução seguem a Política de Reembolso.",
         ]),
@@ -104,7 +103,7 @@ export const termos = (): LegalDoc => ({
       blocks: [
         P("Você se compromete a não usar nossos sites e sistemas para:"),
         UL([
-          "atividades ilegais, fraude, spam, assédio ou qualquer prática que viole as regras do WhatsApp ou do Discord;",
+          "atividades ilegais, fraude, spam, assédio ou qualquer prática que viole as regras do WhatsApp;",
           "invadir, sobrecarregar ou tentar burlar a segurança dos sites e sistemas;",
           "revender, redistribuir ou fazer engenharia reversa dos produtos.",
         ]),
@@ -115,7 +114,7 @@ export const termos = (): LegalDoc => ({
       title: "Propriedade intelectual e licença de uso",
       blocks: [
         P("O seu conteúdo (textos, imagens, nomes, marcas e a lista de clientes) continua sendo seu."),
-        P("Os sistemas da VØID Systems (como as automações, o painel e os bots) continuam sendo nossos. Você recebe uma licença de uso, limitada, não exclusiva e intransferível, enquanto o serviço estiver ativo."),
+        P("Os sistemas da VØID Systems (como as automações e o painel) continuam sendo nossos. Você recebe uma licença de uso, limitada, não exclusiva e intransferível, enquanto o serviço estiver ativo."),
         P("O orçamento diz o que é entregue a você em definitivo, como o domínio e os arquivos do site. O que não estiver descrito como entregue segue a licença de uso acima."),
       ],
     },
@@ -123,7 +122,7 @@ export const termos = (): LegalDoc => ({
       title: "Disponibilidade e serviços de terceiros",
       blocks: [
         P("Fazemos esforço razoável para manter o serviço disponível. Manutenções programadas são avisadas com antecedência quando possível. Não prometemos um percentual fixo de disponibilidade."),
-        P("Os serviços dependem de plataformas de terceiros, como WhatsApp, Multchats, OpenAI, Supabase, provedores de hospedagem e Discord (no caso dos bots). Não respondemos por indisponibilidade, bloqueios ou mudanças dessas plataformas fora do nosso controle."),
+        P("Os serviços dependem de plataformas de terceiros, como WhatsApp, Multchats, OpenAI, Supabase e provedores de hospedagem. Não respondemos por indisponibilidade, bloqueios ou mudanças dessas plataformas fora do nosso controle."),
         P("Se o serviço ficar fora do ar por tempo relevante por culpa da VØID Systems, você tem direito ao proporcional ou a crédito, como explica a Política de Reembolso."),
       ],
     },
@@ -136,7 +135,7 @@ export const termos = (): LegalDoc => ({
     {
       title: "Dados dos seus clientes",
       blocks: [
-        P("Quando o site, o atendimento no WhatsApp ou um bot trata dados dos seus clientes ou membros (por exemplo nome, telefone, mensagens e agendamentos), você é o controlador desses dados e a VØID Systems age como operadora: trata só para prestar o serviço contratado."),
+        P("Quando o site ou o atendimento no WhatsApp trata dados dos seus clientes (por exemplo nome, telefone, mensagens e agendamentos), você é o controlador desses dados e a VØID Systems age como operadora: trata só para prestar o serviço contratado."),
         P("Você é responsável por informar essas pessoas sobre o tratamento. Quando você pedir, ou ao cancelar, apagamos ou entregamos esses dados. Veja os detalhes na Política de Privacidade."),
       ],
     },
@@ -162,7 +161,7 @@ export const termos = (): LegalDoc => ({
     {
       title: "Contato",
       blocks: [
-        P(`Dúvidas sobre estes Termos: WhatsApp ${WHATSAPP_EXIBICAO}. Clientes de bots também podem abrir um ticket no nosso Discord.`),
+        P(`Dúvidas sobre estes Termos: WhatsApp ${WHATSAPP_EXIBICAO}.`),
       ],
     },
   ],
@@ -183,7 +182,7 @@ export const reembolso = (): LegalDoc => ({
     {
       title: "Como pedir",
       blocks: [
-        UL([`Mande uma mensagem no WhatsApp ${WHATSAPP_EXIBICAO} e diga que quer desistir`, "Se você é cliente de bot, também pode abrir um ticket no nosso Discord"]),
+        UL([`Mande uma mensagem no WhatsApp ${WHATSAPP_EXIBICAO} e diga que quer desistir`]),
         P("Confirmamos o pedido na mesma conversa."),
       ],
     },
@@ -196,20 +195,20 @@ export const reembolso = (): LegalDoc => ({
     {
       title: `Cancelamento depois dos ${POLICY.ARREPENDIMENTO_DIAS} dias`,
       blocks: [
-        P("Serviços mensais, incluindo bots: você pode cancelar a qualquer momento, sem multa. O serviço continua funcionando até o fim do período que você já pagou e é desativado depois disso. Não cobramos nada a mais."),
+        P("Serviços mensais: você pode cancelar a qualquer momento, sem multa. O serviço continua funcionando até o fim do período que você já pagou e é desativado depois disso. Não cobramos nada a mais."),
         P("Projetos com valor único: se você cancelar antes da entrega, conversamos sobre o que já foi feito e devolvemos a parte paga que corresponde ao que ainda não foi feito."),
       ],
     },
     {
       title: "Se o serviço falhar",
       blocks: [
-        P(`Se um serviço mensal ficar fora do ar por mais de ${POLICY.FALHA_RELEVANTE_HORAS} horas seguidas por culpa da VØID Systems, você tem direito ao valor proporcional ao tempo parado ou a crédito para o próximo mês, como preferir. Falhas de terceiros (como WhatsApp, Discord ou provedores de hospedagem), que não dependem de nós, não entram nessa regra.`),
+        P(`Se um serviço mensal ficar fora do ar por mais de ${POLICY.FALHA_RELEVANTE_HORAS} horas seguidas por culpa da VØID Systems, você tem direito ao valor proporcional ao tempo parado ou a crédito para o próximo mês, como preferir. Falhas de terceiros (como WhatsApp ou provedores de hospedagem), que não dependem de nós, não entram nessa regra.`),
       ],
     },
     {
       title: "Fale com a gente",
       blocks: [
-        P(`WhatsApp ${WHATSAPP_EXIBICAO} ou, para clientes de bots, ticket no nosso Discord.`),
+        P(`WhatsApp ${WHATSAPP_EXIBICAO}.`),
       ],
     },
   ],
@@ -225,7 +224,7 @@ export const privacidade = (): LegalDoc => ({
       title: "Quem somos",
       blocks: [
         P(`A controladora dos dados tratados neste site é a VØID Systems. Contato e assuntos de privacidade: WhatsApp ${WHATSAPP_EXIBICAO}.`),
-        P("A VØID Systems não é afiliada ao WhatsApp, à Meta nem ao Discord Inc."),
+        P("A VØID Systems não é afiliada ao WhatsApp nem à Meta."),
       ],
     },
     {
@@ -233,29 +232,22 @@ export const privacidade = (): LegalDoc => ({
       blocks: [
         UL([
           "Conversa com a gente no WhatsApp: o seu número, o nome do perfil e o que você nos mandar para montar o orçamento e o projeto.",
-          "Conta no site: nome, e-mail e senha. A senha é guardada só como hash (bcrypt), nunca em texto puro. O código de verificação por e-mail também é guardado só como hash e vale 15 minutos.",
-          "Login com Discord: ID, nome de usuário, avatar e os cargos que você tem no nosso servidor do Discord (usados para liberar o acesso certo). O Discord também nos disponibiliza a sua lista de servidores, mas só consultamos o nosso. Quando alguém entra, um aviso de login (nome e ID do Discord ou e-mail) é enviado a um canal interno da nossa equipe no Discord.",
-          "Pedidos: nome do cliente, produto, valor, observações, vendedor e o comprovante do Pix (imagem ou PDF), guardado em armazenamento privado.",
-          "Cadastro de clientes: nome, ID do Discord, e-mail e observações da equipe.",
-          "Bots hospedados: o vínculo entre o dono (ID do Discord ou da conta), o bot e o seu estado.",
-          "Candidaturas à equipe: nome, idade, Discord e as respostas do formulário.",
-          "Navegação e segurança: endereço IP e e-mail usados para limitar tentativas de login e cadastro (guardados só por alguns minutos) e registros técnicos do provedor de hospedagem.",
-          "Registros de ações da equipe no painel (quem fez o quê e quando).",
-          "Nos sites, no atendimento por WhatsApp e nos bots que operamos para os nossos clientes: veja a seção \"Dados tratados para os nossos clientes\".",
+          "Contratação: nome, contato, o que foi combinado, valor e comprovante do Pix.",
+          "Registros de clientes antigos: até dezembro de 2026 este site teve área do cliente. Os dados de conta, cadastro, pedidos, comprovantes e candidaturas daquela época podem continuar guardados, em armazenamento privado, pelos prazos abaixo.",
+          "Navegação: registros técnicos do provedor de hospedagem, como endereço IP e horário de acesso. Este site não tem cadastro, login nem formulário.",
+          "Nos sites e no atendimento por WhatsApp que operamos para os nossos clientes: veja a seção \"Dados tratados para os nossos clientes\".",
         ]),
-        P("Coletamos esses dados diretamente de você, do Discord (quando você entra com Discord) e da nossa equipe (pedidos e cadastros)."),
+        P("Coletamos esses dados diretamente de você, na conversa e na contratação."),
       ],
     },
     {
       title: "Para que usamos e qual a base legal",
       blocks: [
         UL([
-          "Criar e manter a sua conta, fazer o login e verificar o seu e-mail: execução de contrato (LGPD, art. 7º, V).",
-          "Montar orçamentos, prestar o serviço contratado e dar suporte: execução de contrato (art. 7º, V).",
+          "Montar orçamentos, prestar o serviço contratado e dar suporte: execução de contrato (LGPD, art. 7º, V).",
           "Cobrança, comprovantes, controle de pedidos e obrigações fiscais e contábeis: execução de contrato e cumprimento de obrigação legal (art. 7º, V e II).",
-          "Segurança do site, prevenção a fraude e abuso e limite de tentativas: legítimo interesse (art. 7º, IX).",
-          "Avisos essenciais sobre o serviço (código de verificação, cobrança, manutenção): execução de contrato (art. 7º, V).",
-          "Análise de candidaturas à equipe: procedimentos preliminares ligados a contrato (art. 7º, V).",
+          "Segurança do site e prevenção a fraude e abuso: legítimo interesse (art. 7º, IX).",
+          "Avisos essenciais sobre o serviço (cobrança, manutenção): execução de contrato (art. 7º, V).",
           "Defesa em processos e exercício regular de direitos: art. 7º, VI.",
           "Qualquer outro uso só acontece com o seu consentimento (art. 7º, I), que você pode retirar quando quiser.",
         ]),
@@ -271,11 +263,7 @@ export const privacidade = (): LegalDoc => ({
           "OpenAI: interpretação das mensagens no atendimento com inteligência artificial.",
           "n8n: execução das automações.",
           "Vercel: hospedagem do site.",
-          "Supabase: banco de dados (incluindo agendamentos) e armazenamento dos comprovantes.",
-          "Discord: login e funcionamento dos bots.",
-          "Resend: envio dos e-mails (códigos e avisos).",
-          "Discloud: hospedagem dos bots.",
-          "GitHub: armazenamento privado dos transcripts de tickets, quando o seu bot usa a página web de transcripts.",
+          "Supabase: banco de dados (incluindo agendamentos) e armazenamento, incluindo os registros de clientes antigos.",
           "Instituições de pagamento envolvidas no Pix e serviços contábeis ou fiscais, quando necessário para cumprir obrigações legais.",
           "Autoridades públicas, quando a lei exigir.",
         ]),
@@ -286,14 +274,10 @@ export const privacidade = (): LegalDoc => ({
       title: "Por quanto tempo guardamos",
       blocks: [
         UL([
-          "Conta no site (nome, e-mail, hash da senha): enquanto a conta existir. Depois de um pedido de exclusão, apagamos ou anonimizamos, exceto o que a lei exigir guardar.",
-          "Código de verificação: 15 minutos. Sessão de login: 24 horas.",
-          "Contadores de limite de tentativas (IP e e-mail): poucos minutos, apagados automaticamente.",
           `Pedidos, comprovantes e dados fiscais: ${POLICY.GUARDA_FISCAL_ANOS} anos, pelo prazo fiscal.`,
-          "Candidaturas: pelo tempo do processo seletivo.",
-          "Registros de ações da equipe: pelo tempo necessário para segurança e auditoria.",
+          "Dados de conta e candidaturas da antiga área do cliente: até você pedir a exclusão ou deixarem de ser necessários, exceto o que a lei exigir guardar.",
           "Conversas de orçamento: enquanto durar a negociação e o projeto.",
-          "Agendamentos, mensagens e dados de bots tratados para os nossos clientes: conforme combinado com cada cliente, durante o contrato. No cancelamento ou a pedido, apagamos ou entregamos ao cliente.",
+          "Agendamentos e mensagens tratados para os nossos clientes: conforme combinado com cada cliente, durante o contrato. No cancelamento ou a pedido, apagamos ou entregamos ao cliente.",
         ]),
         P("Terminado o prazo, apagamos ou anonimizamos os dados, salvo se a lei exigir guardar por mais tempo."),
       ],
@@ -321,12 +305,9 @@ export const privacidade = (): LegalDoc => ({
       blocks: [
         P("Medidas que usamos hoje:"),
         UL([
-          "conexão protegida por HTTPS;",
-          "senhas e códigos de verificação guardados só como hash;",
-          "limite de tentativas de login, cadastro e recuperação de senha;",
-          "sessões de 24 horas e conferência periódica dos cargos de quem acessa o painel;",
-          "comprovantes em armazenamento privado, abertos só pela equipe autorizada, por links temporários;",
-          "painel restrito à equipe e cabeçalhos de segurança no site.",
+          "conexão protegida por HTTPS e cabeçalhos de segurança no site;",
+          "site sem cadastro nem formulário, para não coletar o que não precisa;",
+          "comprovantes e registros em armazenamento privado, abertos só por quem precisa.",
         ]),
         P("Nenhum sistema é totalmente imune a falhas. Se houver um incidente que possa causar risco ou dano relevante, avisamos os titulares afetados e a ANPD, em prazo razoável e conforme a regulamentação."),
       ],
@@ -334,8 +315,8 @@ export const privacidade = (): LegalDoc => ({
     {
       title: "Cookies",
       blocks: [
-        P("Usamos apenas cookies essenciais: os de login e segurança (sessão, proteção contra CSRF e endereço de retorno). Sem eles o login não funciona. Não usamos cookies de análise, publicidade ou rastreamento, e por isso não mostramos banner de cookies."),
-        P("Se um dia usarmos cookies não essenciais, vamos pedir o seu consentimento antes, com opção de aceitar, recusar e gerenciar. Algumas imagens do site, como avatares, vêm do Discord e podem expor o seu IP a eles."),
+        P("Este site não usa cookies de análise, publicidade ou rastreamento, e por isso não mostramos banner de cookies."),
+        P("Se um dia usarmos cookies não essenciais, vamos pedir o seu consentimento antes, com opção de aceitar, recusar e gerenciar."),
       ],
     },
     {
@@ -347,13 +328,13 @@ export const privacidade = (): LegalDoc => ({
     {
       title: "Dados tratados para os nossos clientes",
       blocks: [
-        P("Quando você marca um horário em um site feito por nós, conversa com o atendimento de um negócio que usa a nossa automação ou participa de um servidor com um bot nosso, tratamos dados como nome, telefone, mensagens, agendamentos e tickets. Nesses casos, o dono do negócio ou do servidor é o CONTROLADOR desses dados e a VØID Systems é a OPERADORA."),
+        P("Quando você marca um horário em um site feito por nós ou conversa com o atendimento de um negócio que usa a nossa automação, tratamos dados como nome, telefone, mensagens e agendamentos. Nesses casos, o dono do negócio é o CONTROLADOR desses dados e a VØID Systems é a OPERADORA."),
         UL([
           "O cliente decide quais dados são guardados e é responsável por avisar as pessoas sobre isso.",
           "No atendimento com inteligência artificial, o texto das mensagens é enviado à OpenAI para ser interpretado.",
           "A VØID Systems trata esses dados só para prestar o serviço contratado e seguindo as instruções do cliente.",
           "Quando o cliente pedir, ou ao cancelar o serviço, apagamos esses dados ou os entregamos ao cliente.",
-          "Se você quiser exercer direitos sobre esses dados, fale primeiro com o negócio ou o dono do servidor; nós ajudamos o cliente a atender o pedido.",
+          "Se você quiser exercer direitos sobre esses dados, fale primeiro com o negócio; nós ajudamos o cliente a atender o pedido.",
         ]),
       ],
     },
